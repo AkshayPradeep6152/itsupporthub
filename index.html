@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IT Support Hub</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg-primary:#ffffff;--bg-secondary:#f8f8f6;--bg-tertiary:#f2f1ee;
+    --text-primary:#1a1a1a;--text-secondary:#6b6b68;--text-tertiary:#9f9e9a;
+    --border-light:rgba(0,0,0,0.1);--border-med:rgba(0,0,0,0.18);
+    --blue:#185FA5;--blue-light:#E6F1FB;--blue-dark:#0C447C;
+    --amber:#EF9F27;--amber-light:#FAEEDA;--amber-dark:#633806;
+    --green:#3B6D11;--green-light:#EAF3DE;--green-dark:#27500A;
+    --red:#A32D2D;--red-light:#FCEBEB;
+    --gray-light:#F1EFE8;--gray-dark:#5F5E5A;
+    --radius-md:8px;--radius-lg:12px;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg-primary:#1e1e1e;--bg-secondary:#252525;--bg-tertiary:#181818;
+      --text-primary:#f0f0f0;--text-secondary:#aaa;--text-tertiary:#666;
+      --border-light:rgba(255,255,255,0.1);--border-med:rgba(255,255,255,0.18);
+      --blue-light:#0c2e52;--blue-dark:#85B7EB;
+      --amber-light:#3d2a05;--amber-dark:#FAC775;
+      --green-light:#1a2e09;--green-dark:#C0DD97;
+      --red-light:#2e1010;
+      --gray-light:#2a2a28;--gray-dark:#aaa;
+    }
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg-tertiary);color:var(--text-primary);min-height:100vh;font-size:14px}
+  .screen{display:none;min-height:100vh}
+  .screen.active{display:block}
+
+  /* --- TOPBAR --- */
+  .topbar{background:var(--bg-primary);border-bottom:1px solid var(--border-light);padding:0 1.5rem;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+  .topbar-brand{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:var(--text-primary)}
+  .brand-icon{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center}
+  .brand-icon svg{width:16px;height:16px;fill:white}
+  .topbar-right{display:flex;align-items:center;gap:12px}
+  .avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600}
+  .av-blue{background:var(--blue-light);color:var(--blue-dark)}
+  .av-amber{background:var(--amber-light);color:var(--amber-dark)}
+  .uname{font-size:13px;color:var(--text-secondary)}
+  .btn-sm{padding:5px 12px;border:1px solid var(--border-med);border-radius:var(--radius-md);font-size:12px;cursor:pointer;background:transparent;color:var(--text-secondary)}
+  .btn-sm:hover{background:var(--bg-secondary)}
+
+  /* --- NAV TABS --- */
+  .nav-bar{background:var(--bg-primary);border-bottom:1px solid var(--border-light);display:flex;gap:2px;padding:0 1.5rem}
+  .ntab{padding:12px 16px;font-size:13px;cursor:pointer;color:var(--text-secondary);border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s}
+  .ntab:hover{color:var(--text-primary)}
+  .ntab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:500}
+
+  /* --- SECTIONS --- */
+  .sec{display:none;padding:1.5rem}
+  .sec.on{display:block}
+
+  /* --- BADGES --- */
+  .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:500;white-space:nowrap}
+  .b-blue{background:var(--blue-light);color:var(--blue-dark)}
+  .b-amber{background:var(--amber-light);color:var(--amber-dark)}
+  .b-green{background:var(--green-light);color:var(--green-dark)}
+  .b-red{background:var(--red-light);color:var(--red)}
+  .b-gray{background:var(--gray-light);color:var(--gray-dark)}
+
+  /* --- LOGIN --- */
+  .login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;background:var(--bg-tertiary)}
+  .login-card{background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:2.5rem 2rem;width:100%;max-width:400px}
+  .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
+  .login-logo span{font-size:16px;font-weight:600}
+  .login-h{font-size:22px;font-weight:600;margin-bottom:5px}
+  .login-sub{font-size:13px;color:var(--text-secondary);margin-bottom:1.5rem}
+  .role-row{display:flex;gap:8px;margin-bottom:1.5rem}
+  .rtab{flex:1;padding:9px;border:1px solid var(--border-med);border-radius:var(--radius-md);font-size:13px;cursor:pointer;background:var(--bg-primary);color:var(--text-secondary);text-align:center;transition:all .15s}
+  .rtab:hover{border-color:var(--blue);color:var(--blue)}
+  .rtab.on{background:var(--blue-light);border-color:var(--blue);color:var(--blue-dark);font-weight:500}
+  .fld{margin-bottom:1rem}
+  .fld label{display:block;font-size:12px;color:var(--text-secondary);margin-bottom:5px;font-weight:500}
+  .fld input{width:100%;padding:9px 12px;border:1px solid var(--border-med);border-radius:var(--radius-md);font-size:14px;background:var(--bg-primary);color:var(--text-primary);outline:none}
+  .fld input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,0.1)}
+  .btn-primary{width:100%;padding:10px;background:var(--blue);color:white;border:none;border-radius:var(--radius-md);font-size:14px;font-weight:600;cursor:pointer;transition:background .15s}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .hint{font-size:11px;color:var(--text-tertiary);text-align:center;margin-top:12px}
+
+  /* --- FORMS --- */
+  input,select,textarea{padding:8px 11px;border:1px solid var(--border-med);border-radius:var(--radius-md);font-size:13px;background:var(--bg-primary);color:var(--text-primary);outline:none;font-family:inherit}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(24,95,165,0.1)}
+  .form-card{background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:1.75rem;max-width:660px}
+  .fc-title{font-size:17px;font-weight:600;margin-bottom:4px}
+  .fc-sub{font-size:13px;color:var(--text-secondary);margin-bottom:1.5rem}
+  .fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:600px){.fg{grid-template-columns:1fr}}
+  .ff{display:flex;flex-direction:column;gap:5px}
+  .ff.full{grid-column:1/-1}
+  .ff label{font-size:12px;color:var(--text-secondary);font-weight:500}
+  .ff input,.ff select,.ff textarea{font-size:13px}
+  .ff textarea{resize:vertical;min-height:90px}
+  .upload-box{border:2px dashed var(--border-med);border-radius:var(--radius-md);padding:1.5rem;text-align:center;cursor:pointer;background:var(--bg-secondary);transition:border-color .15s}
+  .upload-box:hover{border-color:var(--blue)}
+  .up-txt{font-size:12px;color:var(--text-secondary);margin-top:4px}
+  .file-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .fchip{background:var(--bg-secondary);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:4px 10px;font-size:11px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+  .fchip button{background:none;border:none;cursor:pointer;color:var(--text-tertiary);font-size:14px;line-height:1}
+  .form-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border-light)}
+  .btn-outline{padding:8px 16px;border:1px solid var(--border-med);border-radius:var(--radius-md);font-size:13px;cursor:pointer;background:transparent;color:var(--text-secondary)}
+  .btn-outline:hover{background:var(--bg-secondary)}
+  .btn-blue{padding:8px 20px;background:var(--blue);color:white;border:none;border-radius:var(--radius-md);font-size:13px;font-weight:600;cursor:pointer}
+  .btn-blue:hover{background:var(--blue-dark)}
+  .btn-green{padding:7px 14px;background:#3B6D11;color:white;border:none;border-radius:var(--radius-md);font-size:12px;font-weight:600;cursor:pointer}
+  .btn-green:hover{background:#27500A}
+  .alert{padding:12px 16px;border-radius:var(--radius-md);font-size:13px;margin-bottom:1rem;display:none}
+  .alert-ok{background:var(--green-light);border:1px solid #C0DD97;color:var(--green)}
+  .alert-err{background:var(--red-light);border:1px solid #F7C1C1;color:var(--red)}
+
+  /* --- TICKET LIST (EMPLOYEE) --- */
+  .tlist{display:flex;flex-direction:column;gap:10px;max-width:760px}
+  .trow{background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:14px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:border-color .15s}
+  .trow:hover{border-color:var(--border-med)}
+  .tinfo{flex:1;min-width:0}
+  .ttitle{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tmeta{font-size:12px;color:var(--text-secondary);margin-top:2px}
+  .tsla{font-size:11px;margin-top:3px;font-weight:500}
+  .sla-ok{color:var(--green)}
+  .sla-warn{color:#854F0B}
+  .sla-over{color:var(--red)}
+  .pbar{width:90px;height:4px;background:var(--bg-secondary);border-radius:2px;overflow:hidden;margin-top:5px}
+  .pfill{height:100%;border-radius:2px}
+  .pf-b{background:var(--blue)}.pf-a{background:var(--amber)}.pf-g{background:#639922}
+
+  /* --- DETAIL PANEL --- */
+  .detail-panel{background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:1.5rem;display:none;margin-top:12px;max-width:760px}
+  .detail-panel.open{display:block}
+  .dp-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+  .dp-title{font-size:15px;font-weight:600}
+  .dp-meta{font-size:12px;color:var(--text-secondary);margin-top:3px}
+  .dp-desc{font-size:13px;color:var(--text-secondary);margin-bottom:1rem;line-height:1.6}
+  .timeline{border-left:2px solid var(--border-light);margin-left:6px;padding-left:14px}
+  .tl-item{position:relative;margin-bottom:14px}
+  .tl-item::before{content:'';position:absolute;width:9px;height:9px;border-radius:50%;background:var(--blue);left:-20px;top:4px}
+  .tl-t{font-size:11px;color:var(--text-tertiary);margin-bottom:2px}
+  .tl-m{font-size:13px;color:var(--text-primary)}
+
+  /* --- SEARCH / FILTER BAR --- */
+  .filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1rem}
+  .filter-row input,.filter-row select{font-size:12px;padding:7px 10px;height:34px}
+
+  /* --- IT DASHBOARD STATS --- */
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:1.5rem}
+  .sc{background:var(--bg-secondary);border-radius:var(--radius-md);padding:14px}
+  .sc-lbl{font-size:11px;color:var(--text-secondary);margin-bottom:4px;font-weight:500}
+  .sc-val{font-size:26px;font-weight:700;color:var(--text-primary)}
+  .sc-sub{font-size:11px;color:var(--text-tertiary);margin-top:2px}
+
+  /* --- TICKET TABLE --- */
+  .dash-table{background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);overflow:hidden;overflow-x:auto}
+  .dash-table table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;min-width:700px}
+  .dash-table th{background:var(--bg-secondary);padding:10px 12px;text-align:left;font-weight:600;font-size:11px;color:var(--text-secondary);border-bottom:1px solid var(--border-light);text-transform:uppercase;letter-spacing:.5px}
+  .dash-table td{padding:12px;border-bottom:1px solid var(--border-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dash-table tr:last-child td{border-bottom:none}
+  .dash-table tr:hover td{background:var(--bg-secondary)}
+  .act-btn{padding:4px 10px;font-size:11px;border:1px solid var(--border-med);border-radius:var(--radius-md);cursor:pointer;background:transparent;color:var(--text-secondary);font-weight:500}
+  .act-btn:hover{background:var(--bg-secondary)}
+  .pdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+  .pd-h{background:#E24B4A}.pd-m{background:#EF9F27}.pd-l{background:#639922}
+
+  /* --- CHARTS --- */
+  .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:1.5rem}
+  @media(max-width:600px){.charts-grid{grid-template-columns:1fr}}
+  .chart-card{background:var(--bg-primary);border:1px solid var(--border-light);border-radius:var(--radius-lg);padding:1.25rem}
+  .chart-card.full{grid-column:1/-1}
+  .chart-lbl{font-size:13px;font-weight:600;margin-bottom:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .leg-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-secondary)}
+  .leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+  /* --- NOTIFICATIONS --- */
+  .notif-list{display:flex;flex-direction:column;gap:8px;max-width:700px}
+  .notif-item{background:var(--bg-secondary);border-radius:var(--radius-md);padding:12px 14px;display:flex;align-items:flex-start;gap:12px}
+  .notif-icon{width:32px;height:32px;border-radius:50%;background:var(--blue-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .notif-icon svg{width:16px;height:16px;fill:var(--blue)}
+  .notif-title{font-size:13px;font-weight:600;margin-bottom:2px}
+  .notif-sub{font-size:12px;color:var(--text-secondary)}
+  .notif-time{font-size:11px;color:var(--text-tertiary);margin-top:3px}
+
+  /* --- MODAL --- */
+  .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:100;align-items:center;justify-content:center;padding:1.5rem}
+  .modal-overlay.open{display:flex}
+  .modal-card{background:var(--bg-primary);border-radius:var(--radius-lg);border:1px solid var(--border-light);padding:1.75rem;width:100%;max-width:460px;max-height:90vh;overflow-y:auto}
+  .modal-title{font-size:16px;font-weight:600;margin-bottom:0.25rem}
+  .modal-sub{font-size:12px;color:var(--text-secondary);margin-bottom:1.25rem}
+  .mf{margin-bottom:1rem}
+  .mf label{font-size:12px;color:var(--text-secondary);display:block;margin-bottom:5px;font-weight:500}
+  .mf select,.mf textarea,.mf input{width:100%}
+  .mf textarea{resize:vertical;min-height:70px}
+  .modal-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border-light)}
+  .section-header{margin-bottom:1rem}
+  .section-header h2{font-size:17px;font-weight:600;margin-bottom:3px}
+  .section-header p{font-size:13px;color:var(--text-secondary)}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="s-login" class="screen active">
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">
+        <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg></div>
+        <span>IT Support Hub</span>
+      </div>
+      <div class="login-h">Welcome back</div>
+      <div class="login-sub">Select your role and sign in</div>
+      <div class="role-row">
+        <div class="rtab on" onclick="setRole('emp',this)">Employee</div>
+        <div class="rtab" onclick="setRole('it',this)">IT Team</div>
+      </div>
+      <div class="fld"><label>Email</label><input type="email" id="l-email" value="alex@company.com" placeholder="you@company.com"/></div>
+      <div class="fld"><label>Password</label><input type="password" id="l-pw" value="password" placeholder="••••••••"/></div>
+      <button class="btn-primary" onclick="doLogin()">Sign in</button>
+      <div class="hint">Demo mode — any credentials work. Role determines your view.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ EMPLOYEE PORTAL ═══════════════ -->
+<div id="s-emp" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg></div>
+      IT Support Hub
+    </div>
+    <div class="topbar-right">
+      <div class="avatar av-blue">AJ</div>
+      <span class="uname">Alex Johnson</span>
+      <button class="btn-sm" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="ntab on" onclick="showSec('e-new',this)">Raise a ticket</div>
+    <div class="ntab" onclick="showSec('e-mine',this);renderEmpTickets()">My tickets</div>
+    <div class="ntab" onclick="showSec('e-notif',this);renderEmpNotif()">Notifications</div>
+  </div>
+
+  <!-- New Ticket -->
+  <div id="e-new" class="sec on">
+    <div id="ok-banner" class="alert alert-ok">✓ Ticket submitted! The IT team will review it and you'll get email updates on progress.</div>
+    <div id="err-banner" class="alert alert-err">✗ Please fill in all required fields before submitting.</div>
+    <div class="form-card">
+      <div class="fc-title">New support request</div>
+      <div class="fc-sub">Describe your issue and our IT team will assign it to the right engineer</div>
+      <div class="fg">
+        <div class="ff full"><label>Title *</label><input type="text" id="f-title" placeholder="e.g. Laptop screen cracked, can't access Outlook…"/></div>
+        <div class="ff">
+          <label>Help type *</label>
+          <select id="f-type">
+            <option value="">Select type…</option>
+            <option>Hardware – Laptop / Desktop</option>
+            <option>Hardware – Peripherals</option>
+            <option>Software – Installation</option>
+            <option>Software – Access / Permissions</option>
+            <option>Network / Connectivity</option>
+            <option>Email / Calendar</option>
+            <option>Account / Password</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="ff">
+          <label>Priority *</label>
+          <select id="f-priority">
+            <option value="">Select priority…</option>
+            <option value="High">High – Completely blocked</option>
+            <option value="Medium">Medium – Affecting my work</option>
+            <option value="Low">Low – Not urgent</option>
+          </select>
+        </div>
+        <div class="ff full"><label>Description *</label><textarea id="f-desc" placeholder="What happened? When did it start? What have you already tried?"></textarea></div>
+        <div class="ff full">
+          <label>Attachments (photos / videos)</label>
+          <div class="upload-box" onclick="document.getElementById('f-files').click()">
+            <div style="font-size:24px;margin-bottom:4px">📎</div>
+            <div class="up-txt">Click to attach photos or videos<br><small style="opacity:.7">PNG, JPG, MP4 · up to 50 MB each</small></div>
+          </div>
+          <input type="file" id="f-files" accept="image/*,video/*" multiple style="display:none" onchange="handleFiles(this)"/>
+          <div class="file-chips" id="file-preview"></div>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-outline" onclick="clearForm()">Clear form</button>
+        <button class="btn-blue" onclick="submitTicket()">Submit request</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Tickets -->
+  <div id="e-mine" class="sec">
+    <div class="filter-row">
+      <input type="text" id="emp-search" placeholder="Search your tickets…" oninput="renderEmpTickets()" style="width:220px"/>
+      <select id="emp-fil-status" onchange="renderEmpTickets()">
+        <option value="">All statuses</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+      </select>
+    </div>
+    <div class="tlist" id="emp-tlist"></div>
+    <div class="detail-panel" id="emp-detail">
+      <div class="dp-hdr">
+        <div>
+          <div class="dp-title" id="dp-title"></div>
+          <div class="dp-meta" id="dp-meta"></div>
+        </div>
+        <button class="btn-sm" onclick="document.getElementById('emp-detail').classList.remove('open')">Close</button>
+      </div>
+      <div class="dp-desc" id="dp-desc"></div>
+      <div style="font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:8px">Timeline</div>
+      <div class="timeline" id="dp-timeline"></div>
+    </div>
+  </div>
+
+  <!-- Notifications -->
+  <div id="e-notif" class="sec">
+    <div class="section-header"><h2>Email notifications</h2><p>Automatic emails sent to your inbox for every ticket event</p></div>
+    <div class="notif-list" id="notif-log"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ IT DASHBOARD ═══════════════ -->
+<div id="s-it" class="screen">
+  <div class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg></div>
+      IT Support Hub — Dashboard
+    </div>
+    <div class="topbar-right">
+      <div class="avatar av-amber">RM</div>
+      <span class="uname">Rajan (IT Admin)</span>
+      <button class="btn-sm" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <div class="nav-bar">
+    <div class="ntab on" onclick="showSec('it-tickets',this)">All tickets</div>
+    <div class="ntab" onclick="showSec('it-charts',this);renderCharts()">Analytics</div>
+    <div class="ntab" onclick="showSec('it-notif',this);renderItNotif()">Notification log</div>
+  </div>
+
+  <!-- All Tickets -->
+  <div id="it-tickets" class="sec on">
+    <div class="stat-grid" id="stat-cards"></div>
+    <div class="filter-row">
+      <input type="text" id="it-search" placeholder="Search by title, ID, employee…" oninput="renderDash()" style="width:200px"/>
+      <select id="fil-status" onchange="renderDash()">
+        <option value="">All statuses</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+        <option>Closed</option>
+      </select>
+      <select id="fil-priority" onchange="renderDash()">
+        <option value="">All priorities</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+      <select id="fil-type" onchange="renderDash()">
+        <option value="">All types</option>
+        <option>Hardware</option>
+        <option>Software</option>
+        <option>Network</option>
+        <option>Account</option>
+        <option>Other</option>
+      </select>
+      <button class="btn-green" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+    <div class="dash-table">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px">ID</th>
+            <th style="width:170px">Title</th>
+            <th style="width:85px">Type</th>
+            <th style="width:75px">Priority</th>
+            <th style="width:95px">Status</th>
+            <th style="width:100px">SLA</th>
+            <th style="width:70px">Date</th>
+            <th style="width:85px">Assigned</th>
+            <th style="width:80px">Action</th>
+          </tr>
+        </thead>
+        <tbody id="dash-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Analytics -->
+  <div id="it-charts" class="sec">
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-lbl">Tickets by status</div>
+        <div class="legend" id="leg-status"></div>
+        <div style="position:relative;height:190px"><canvas id="chart-status" role="img" aria-label="Doughnut chart of tickets by status">Open, In Progress, Resolved, Closed.</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-lbl">Tickets by priority</div>
+        <div class="legend" id="leg-priority"></div>
+        <div style="position:relative;height:190px"><canvas id="chart-priority" role="img" aria-label="Doughnut chart of tickets by priority">High, Medium, Low.</canvas></div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-lbl">Ticket volume — last 7 days</div>
+        <div style="position:relative;height:200px"><canvas id="chart-trend" role="img" aria-label="Bar chart of daily ticket volume">Daily counts.</canvas></div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-lbl">SLA compliance by ticket type (%)</div>
+        <div style="position:relative;height:180px"><canvas id="chart-sla" role="img" aria-label="Horizontal bar chart of SLA compliance by type">Hardware, Software, Network, Account, Other.</canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Log -->
+  <div id="it-notif" class="sec">
+    <div class="section-header"><h2>Email notification log</h2><p>All automated emails sent to employees for ticket events</p></div>
+    <div class="notif-list" id="it-notif-log"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ UPDATE MODAL ═══════════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-card">
+    <div class="modal-title">Update ticket <span id="m-id"></span></div>
+    <div class="modal-sub" id="m-ttitle"></div>
+    <div class="mf"><label>Status</label>
+      <select id="m-status"><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select>
+    </div>
+    <div class="mf"><label>Assigned to</label>
+      <select id="m-assign"><option>Unassigned</option><option>Rajan M.</option><option>Priya K.</option><option>Suresh T.</option><option>Meena R.</option></select>
+    </div>
+    <div class="mf"><label>SLA due date</label><input type="date" id="m-sla"/></div>
+    <div class="mf"><label>Update note (visible to employee & sent by email)</label><textarea id="m-note" placeholder="Add a progress note for the employee…"></textarea></div>
+    <div class="modal-acts">
+      <button class="btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn-blue" onclick="saveUpdate()">Save &amp; notify employee</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────
+let role = 'emp';
+let activeId = null;
+let chartsRendered = false;
+let chartInstances = {};
+
+const today = new Date();
+function daysAgo(n){const d=new Date(today);d.setDate(d.getDate()-n);return d.toISOString().split('T')[0];}
+function addDays(base,n){const d=new Date(base);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0];}
+function fmtDate(s){const d=new Date(s);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});}
+
+let tickets = [
+  {id:'TKT-001',title:'Laptop screen flickering constantly',type:'Hardware',priority:'High',status:'In Progress',date:daysAgo(2),emp:'Alex Johnson',email:'alex@company.com',desc:'Screen flickers every few minutes making work impossible. Started after a firmware update on Apr 17.',assigned:'Rajan M.',sla:addDays(daysAgo(2),1),timeline:[{t:'Apr 19 · 9:12 AM',m:'Ticket submitted — confirmation email sent to alex@company.com'},{t:'Apr 19 · 10:05 AM',m:'Assigned to Rajan M. — notification email sent'},{t:'Apr 19 · 2:30 PM',m:'In Progress — checking display driver and panel health. Diagnostic scheduled for tomorrow.'}]},
+  {id:'TKT-002',title:'Cannot install VS Code',type:'Software',priority:'Medium',status:'Open',date:daysAgo(1),emp:'Divya Nair',email:'divya@company.com',desc:'Admin rights required to install VS Code for development work. IT policy requires approval first.',assigned:'Unassigned',sla:addDays(daysAgo(1),3),timeline:[{t:'Apr 20 · 11:00 AM',m:'Ticket submitted — confirmation email sent to divya@company.com'}]},
+  {id:'TKT-003',title:'Wi-Fi drops every 30 minutes',type:'Network',priority:'High',status:'Open',date:daysAgo(1),emp:'Kiran Babu',email:'kiran@company.com',desc:'Network disconnects constantly, affecting all video calls and large file uploads. Tried forgetting and reconnecting — no improvement.',assigned:'Unassigned',sla:addDays(daysAgo(1),1),timeline:[{t:'Apr 20 · 3:15 PM',m:'Ticket submitted — confirmation email sent to kiran@company.com'}]},
+  {id:'TKT-004',title:'Password reset not working',type:'Account',priority:'Low',status:'Resolved',date:daysAgo(3),emp:'Meena Raj',email:'meena@company.com',desc:'Self-service portal returns a 500 error when submitting a password reset. Needed access urgently for a client call.',assigned:'Priya K.',sla:addDays(daysAgo(3),3),timeline:[{t:'Apr 18 · 8:00 AM',m:'Ticket submitted'},{t:'Apr 18 · 8:30 AM',m:'Assigned to Priya K. — notification email sent'},{t:'Apr 18 · 9:00 AM',m:'Resolved — reset link sent via alternate email. Email notification sent to meena@company.com'}]},
+  {id:'TKT-005',title:'Outlook calendar not syncing',type:'Software',priority:'Medium',status:'In Progress',date:daysAgo(0),emp:'Alex Johnson',email:'alex@company.com',desc:'Calendar events not showing on mobile Outlook. Exchange ActiveSync sync appears to be broken after the last server maintenance.',assigned:'Meena R.',sla:addDays(daysAgo(0),2),timeline:[{t:'Apr 21 · 8:55 AM',m:'Ticket submitted'},{t:'Apr 21 · 9:30 AM',m:'In Progress — checking Exchange ActiveSync settings. Email sent to alex@company.com'}]},
+  {id:'TKT-006',title:'External monitor not detected',type:'Hardware',priority:'Medium',status:'Open',date:daysAgo(0),emp:'Priya S.',email:'priya.s@company.com',desc:'Second monitor stopped being recognised after a Windows update was pushed overnight.',assigned:'Unassigned',sla:addDays(daysAgo(0),3),timeline:[{t:'Apr 21 · 10:00 AM',m:'Ticket submitted — confirmation email sent to priya.s@company.com'}]},
+];
+
+let notifLog = [
+  {to:'alex@company.com',subject:'TKT-001 update — In Progress',body:'Your ticket "Laptop screen flickering constantly" has been updated. Rajan M. is now working on it and will contact you shortly.',time:'Apr 19, 2:31 PM'},
+  {to:'alex@company.com',subject:'TKT-001 assigned to Rajan M.',body:'Your support request has been assigned to an IT engineer. Expected resolution within 1 business day.',time:'Apr 19, 10:06 AM'},
+  {to:'alex@company.com',subject:'Your ticket TKT-001 has been received',body:'We received your IT support request (Laptop screen flickering constantly). Ticket ID: TKT-001. We aim to respond within 4 hours for High priority tickets.',time:'Apr 19, 9:12 AM'},
+  {to:'meena@company.com',subject:'TKT-004 resolved ✓',body:'Your password reset issue has been resolved. Please check your alternate email for the reset link.',time:'Apr 18, 9:01 AM'},
+  {to:'divya@company.com',subject:'Your ticket TKT-002 has been received',body:'We received your IT support request (Cannot install VS Code). Ticket ID: TKT-002.',time:'Apr 20, 11:01 AM'},
+  {to:'kiran@company.com',subject:'Your ticket TKT-003 has been received',body:'We received your IT support request (Wi-Fi drops every 30 minutes). Ticket ID: TKT-003.',time:'Apr 20, 3:16 PM'},
+];
+
+// ── ROUTING ────────────────────────────────────────────────────────
+function setRole(r,el){
+  role=r;
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('l-email').value=r==='it'?'rajan@company.com':'alex@company.com';
+}
+function doLogin(){
+  show(role==='it'?'s-it':'s-emp');
+  if(role==='it'){renderStats();renderDash();}
+}
+function logout(){
+  show('s-login');
+  chartsRendered=false;
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showSec(id,el){
+  const screen=el.closest('.screen');
+  screen.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  screen.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  el.classList.add('on');
+}
+
+// ── SLA ─────────────────────────────────────────────────────────────
+function slaStatus(sla,status){
+  if(status==='Resolved'||status==='Closed')return{label:'Closed',cls:'sla-ok'};
+  const diff=Math.round((new Date(sla)-new Date())/(864e5));
+  if(diff<0)return{label:'Overdue '+Math.abs(diff)+'d',cls:'sla-over'};
+  if(diff===0)return{label:'Due today',cls:'sla-warn'};
+  if(diff===1)return{label:'Due tomorrow',cls:'sla-warn'};
+  return{label:diff+'d remaining',cls:'sla-ok'};
+}
+
+// ── EMPLOYEE TICKET FORM ─────────────────────────────────────────────
+function clearForm(){
+  ['f-title','f-type','f-priority','f-desc'].forEach(i=>{const el=document.getElementById(i);if(el)el.value='';});
+  document.getElementById('file-preview').innerHTML='';
+}
+function handleFiles(inp){
+  const p=document.getElementById('file-preview');
+  Array.from(inp.files).forEach(f=>{
+    const c=document.createElement('div');c.className='fchip';
+    c.innerHTML=(f.type.startsWith('video')?'🎬':'🖼️')+' '+f.name.substring(0,20)+(f.name.length>20?'…':'')+' <button onclick="this.parentElement.remove()">×</button>';
+    p.appendChild(c);
+  });
+  inp.value='';
+}
+function submitTicket(){
+  const t=document.getElementById('f-title').value.trim();
+  const ty=document.getElementById('f-type').value;
+  const pr=document.getElementById('f-priority').value;
+  const d=document.getElementById('f-desc').value.trim();
+  if(!t||!ty||!pr||!d){flash('err-banner');return;}
+  const id='TKT-00'+(tickets.length+1);
+  const tLabel=ty.split('–')[0].trim();
+  const slaDays=pr==='High'?1:pr==='Medium'?3:7;
+  const slaD=addDays(today.toISOString().split('T')[0],slaDays);
+  const ts=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  tickets.unshift({id,title:t,type:tLabel,priority:pr,status:'Open',date:today.toISOString().split('T')[0],emp:'Alex Johnson',email:'alex@company.com',desc:d,assigned:'Unassigned',sla:slaD,timeline:[{t:'Today · '+ts,m:'Ticket submitted — confirmation email sent to alex@company.com'}]});
+  notifLog.unshift({to:'alex@company.com',subject:`Your ticket ${id} has been received`,body:`We received your IT support request: "${t}". Ticket ID: ${id}. SLA: ${slaDays} business day(s).`,time:'Just now'});
+  clearForm();
+  flash('ok-banner');
+  chartsRendered=false;
+}
+function flash(id){
+  const el=document.getElementById(id);
+  el.style.display='block';
+  setTimeout(()=>el.style.display='none',4500);
+}
+
+// ── EMPLOYEE TICKET LIST ─────────────────────────────────────────────
+function renderEmpTickets(){
+  const q=(document.getElementById('emp-search')?.value||'').toLowerCase();
+  const fs=(document.getElementById('emp-fil-status')?.value||'').toLowerCase();
+  const mine=tickets.filter(t=>(t.emp==='Alex Johnson')&&(!q||t.title.toLowerCase().includes(q)||t.id.toLowerCase().includes(q))&&(!fs||t.status.toLowerCase()===fs));
+  const list=document.getElementById('emp-tlist');
+  if(!list)return;
+  list.innerHTML=mine.length?mine.map(t=>{
+    const prog=t.status==='Resolved'?100:t.status==='In Progress'?55:10;
+    const pc=t.status==='Resolved'?'pf-g':t.status==='In Progress'?'pf-a':'pf-b';
+    const sb=t.status==='Resolved'?'b-green':t.status==='In Progress'?'b-amber':'b-blue';
+    const sla=slaStatus(t.sla,t.status);
+    return`<div class="trow" onclick="showEmpDetail('${t.id}')">
+      <div class="tinfo">
+        <div class="ttitle">${t.title}</div>
+        <div class="tmeta">${t.id} &middot; ${t.type} &middot; Submitted ${fmtDate(t.date)}</div>
+        <div class="tsla ${sla.cls}">SLA: ${sla.label}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+        <span class="badge ${sb}">${t.status}</span>
+        <div class="pbar"><div class="pfill ${pc}" style="width:${prog}%"></div></div>
+      </div>
+    </div>`;
+  }).join(''):`<div style="padding:2rem 0;color:var(--text-secondary);font-size:13px">No tickets found.</div>`;
+}
+
+function showEmpDetail(id){
+  const t=tickets.find(x=>x.id===id);if(!t)return;
+  document.getElementById('dp-title').textContent=t.id+' — '+t.title;
+  document.getElementById('dp-meta').textContent=t.type+' · Priority: '+t.priority+' · Assigned to: '+t.assigned;
+  document.getElementById('dp-desc').textContent=t.desc;
+  document.getElementById('dp-timeline').innerHTML=t.timeline.map(tl=>`<div class="tl-item"><div class="tl-t">${tl.t}</div><div class="tl-m">${tl.m}</div></div>`).join('');
+  document.getElementById('emp-detail').classList.add('open');
+}
+
+// ── EMPLOYEE NOTIFICATIONS ──────────────────────────────────────────
+function renderEmpNotif(){
+  const mine=notifLog.filter(n=>n.to==='alex@company.com');
+  document.getElementById('notif-log').innerHTML=mine.map(n=>notifCard(n)).join('')||'<div style="color:var(--text-secondary);font-size:13px">No notifications yet.</div>';
+}
+function renderItNotif(){
+  document.getElementById('it-notif-log').innerHTML=notifLog.map(n=>notifCard(n)).join('')||'<div style="color:var(--text-secondary);font-size:13px">No notifications yet.</div>';
+}
+function notifCard(n){
+  return`<div class="notif-item">
+    <div class="notif-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+    <div>
+      <div class="notif-title">${n.subject}</div>
+      <div class="notif-sub">${n.body}</div>
+      <div class="notif-time">To: ${n.to} &middot; ${n.time}</div>
+    </div>
+  </div>`;
+}
+
+// ── IT DASHBOARD ────────────────────────────────────────────────────
+function renderStats(){
+  const total=tickets.length;
+  const open=tickets.filter(t=>t.status==='Open').length;
+  const inp=tickets.filter(t=>t.status==='In Progress').length;
+  const res=tickets.filter(t=>t.status==='Resolved').length;
+  const high=tickets.filter(t=>t.priority==='High').length;
+  const overdue=tickets.filter(t=>new Date(t.sla)<new Date()&&t.status!=='Resolved'&&t.status!=='Closed').length;
+  document.getElementById('stat-cards').innerHTML=[
+    {l:'Total',v:total,s:'All tickets'},
+    {l:'Open',v:open,s:'Unassigned'},
+    {l:'In progress',v:inp,s:'Being handled'},
+    {l:'Resolved',v:res,s:'Completed'},
+    {l:'High priority',v:high,s:'Urgent'},
+    {l:'SLA overdue',v:overdue,s:'Needs attention'},
+  ].map(s=>`<div class="sc"><div class="sc-lbl">${s.l}</div><div class="sc-val">${s.v}</div><div class="sc-sub">${s.s}</div></div>`).join('');
+}
+
+function renderDash(){
+  const q=(document.getElementById('it-search')?.value||'').toLowerCase();
+  const fs=(document.getElementById('fil-status')?.value||'').toLowerCase();
+  const fp=(document.getElementById('fil-priority')?.value||'').toLowerCase();
+  const ft=(document.getElementById('fil-type')?.value||'').toLowerCase();
+  const filtered=tickets.filter(t=>
+    (!q||t.title.toLowerCase().includes(q)||t.id.toLowerCase().includes(q)||t.emp.toLowerCase().includes(q))&&
+    (!fs||t.status.toLowerCase().includes(fs))&&
+    (!fp||t.priority.toLowerCase()===fp)&&
+    (!ft||t.type.toLowerCase().includes(ft))
+  );
+  document.getElementById('dash-tbody').innerHTML=filtered.length?filtered.map(t=>{
+    const pd=t.priority==='High'?'pd-h':t.priority==='Medium'?'pd-m':'pd-l';
+    const sb=t.status==='Resolved'?'b-green':t.status==='In Progress'?'b-amber':t.status==='Closed'?'b-gray':'b-blue';
+    const sla=slaStatus(t.sla,t.status);
+    const aShort=t.assigned==='Unassigned'?'—':t.assigned.split(' ')[0];
+    return`<tr>
+      <td style="font-size:11px;color:var(--text-secondary)">${t.id}</td>
+      <td title="${t.title}" style="font-weight:500">${t.title}</td>
+      <td>${t.type}</td>
+      <td><span class="pdot ${pd}"></span>${t.priority}</td>
+      <td><span class="badge ${sb}">${t.status}</span></td>
+      <td class="${sla.cls}" style="font-size:11px;font-weight:500">${sla.label}</td>
+      <td style="font-size:11px;color:var(--text-secondary)">${fmtDate(t.date)}</td>
+      <td style="font-size:11px">${aShort}</td>
+      <td><button class="act-btn" onclick="openModal('${t.id}')">Update</button></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="9" style="text-align:center;padding:2rem;color:var(--text-secondary);font-size:13px">No tickets match your filters</td></tr>`;
+}
+
+// ── MODAL ────────────────────────────────────────────────────────────
+function openModal(id){
+  activeId=id;
+  const t=tickets.find(x=>x.id===id);
+  document.getElementById('m-id').textContent=t.id;
+  document.getElementById('m-ttitle').textContent=t.title;
+  document.getElementById('m-status').value=t.status;
+  document.getElementById('m-assign').value=t.assigned;
+  document.getElementById('m-sla').value=t.sla;
+  document.getElementById('m-note').value='';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+function saveUpdate(){
+  const t=tickets.find(x=>x.id===activeId);
+  const ns=document.getElementById('m-status').value;
+  const na=document.getElementById('m-assign').value;
+  const nsla=document.getElementById('m-sla').value;
+  const note=document.getElementById('m-note').value.trim();
+  const prevStatus=t.status;
+  t.status=ns;t.assigned=na;t.sla=nsla;
+  const ts=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  if(note){t.timeline.push({t:'Today · '+ts,m:note+' — email notification sent to '+t.email});}
+  if(note||ns!==prevStatus){
+    notifLog.unshift({to:t.email,subject:`${t.id} updated — ${ns}`,body:note||`Your ticket status has changed to "${ns}".`,time:'Just now'});
+  }
+  closeModal();
+  renderStats();
+  renderDash();
+  chartsRendered=false;
+}
+
+// ── CSV EXPORT ───────────────────────────────────────────────────────
+function exportCSV(){
+  const q=(document.getElementById('it-search')?.value||'').toLowerCase();
+  const fs=(document.getElementById('fil-status')?.value||'').toLowerCase();
+  const fp=(document.getElementById('fil-priority')?.value||'').toLowerCase();
+  const ft=(document.getElementById('fil-type')?.value||'').toLowerCase();
+  const filtered=tickets.filter(t=>
+    (!q||t.title.toLowerCase().includes(q)||t.id.toLowerCase().includes(q))&&
+    (!fs||t.status.toLowerCase().includes(fs))&&
+    (!fp||t.priority.toLowerCase()===fp)&&
+    (!ft||t.type.toLowerCase().includes(ft))
+  );
+  const header='ID,Title,Type,Priority,Status,SLA Due,Date Submitted,Employee,Email,Assigned To\n';
+  const rows=filtered.map(t=>`${t.id},"${t.title.replace(/"/g,'""')}",${t.type},${t.priority},${t.status},${t.sla},${t.date},"${t.emp}",${t.email},${t.assigned}`).join('\n');
+  const blob=new Blob([header+rows],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='it_tickets_'+today.toISOString().split('T')[0]+'.csv';
+  a.click();
+}
+
+// ── CHARTS ───────────────────────────────────────────────────────────
+function renderCharts(){
+  if(chartsRendered)return;
+  chartsRendered=true;
+
+  const sc={Open:0,'In Progress':0,Resolved:0,Closed:0};
+  const pc={High:0,Medium:0,Low:0};
+  tickets.forEach(t=>{
+    if(sc[t.status]!==undefined)sc[t.status]++;
+    if(pc[t.priority]!==undefined)pc[t.priority]++;
+  });
+
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dayData=[2,1,3,0,2,1,1];
+
+  ['chart-status','chart-priority','chart-trend','chart-sla'].forEach(id=>{
+    if(chartInstances[id])chartInstances[id].destroy();
+  });
+
+  document.getElementById('leg-status').innerHTML=[['Open','#378ADD'],['In Progress','#EF9F27'],['Resolved','#639922'],['Closed','#888780']].map(([l,c])=>`<span class="leg-item"><span class="leg-sq" style="background:${c}"></span>${l}: ${sc[l]||0}</span>`).join('');
+  chartInstances['chart-status']=new Chart(document.getElementById('chart-status'),{type:'doughnut',data:{labels:Object.keys(sc),datasets:[{data:Object.values(sc),backgroundColor:['#378ADD','#EF9F27','#639922','#888780'],borderWidth:2,borderColor:'transparent'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}});
+
+  document.getElementById('leg-priority').innerHTML=[['High','#E24B4A'],['Medium','#EF9F27'],['Low','#639922']].map(([l,c])=>`<span class="leg-item"><span class="leg-sq" style="background:${c}"></span>${l}: ${pc[l]||0}</span>`).join('');
+  chartInstances['chart-priority']=new Chart(document.getElementById('chart-priority'),{type:'doughnut',data:{labels:Object.keys(pc),datasets:[{data:Object.values(pc),backgroundColor:['#E24B4A','#EF9F27','#639922'],borderWidth:2,borderColor:'transparent'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'65%'}});
+
+  chartInstances['chart-trend']=new Chart(document.getElementById('chart-trend'),{type:'bar',data:{labels:days,datasets:[{label:'Tickets',data:dayData,backgroundColor:'#B5D4F4',borderRadius:5,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{font:{size:12}}},y:{beginAtZero:true,ticks:{stepSize:1,font:{size:12}},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+  const slaLabels=['Hardware','Software','Network','Account','Other'];
+  const slaData=[88,72,65,95,80];
+  chartInstances['chart-sla']=new Chart(document.getElementById('chart-sla'),{type:'bar',data:{labels:slaLabels,datasets:[{label:'SLA %',data:slaData,backgroundColor:slaData.map(v=>v>=85?'#97C459':v>=70?'#FAC775':'#F09595'),borderRadius:4,borderWidth:0}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{callback:v=>v+'%',font:{size:12}},grid:{color:'rgba(0,0,0,0.05)'}},y:{grid:{display:false},ticks:{font:{size:12}}}}}});
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
