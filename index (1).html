@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KSUM IT Sahayi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+/* ══════════════════════════════════════════
+   KSUM IT SAHAYI — Design System
+   Employee: warm white / Kerala teal/green
+   IT Admin: deep slate / professional
+══════════════════════════════════════════ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0B6E6E;--teal-mid:#0D8080;--teal-light:#E0F4F4;--teal-xlight:#F0FAFA;
+  --gold:#C8952A;--gold-light:#FDF3E0;
+  --green:#1A6B3A;--green-light:#E6F4EC;
+  --red:#C0392B;--red-light:#FDECEA;
+  --amber:#D97706;--amber-light:#FEF3C7;
+  --slate:#1E293B;--slate-mid:#334155;--slate-light:#64748B;
+  --border:#E2E8F0;--border-dark:#CBD5E1;
+  --white:#FFFFFF;--bg:#F7FAFA;--bg2:#EFF7F7;
+  --text:#1A2E2E;--text2:#4A6363;--text3:#7A9898;
+  --radius:10px;--radius-lg:16px;--radius-xl:24px;
+  --shadow:0 1px 4px rgba(11,110,110,0.08);
+  --shadow-md:0 4px 16px rgba(11,110,110,0.12);
+}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+h1,h2,h3,.brand-name{font-family:'Syne',sans-serif}
+
+/* ── UTILITIES ── */
+.hidden{display:none!important}
+.page{display:none;min-height:100vh;animation:fadeIn .25s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:9px 13px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--white);color:var(--text);outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(11,110,110,0.1)}
+textarea{resize:vertical;min-height:80px}
+button{font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;border:none;border-radius:var(--radius);font-size:13px;font-weight:600;transition:all .15s}
+.btn-teal{background:var(--teal);color:white;padding:10px 22px}
+.btn-teal:hover{background:var(--teal-mid)}
+.btn-teal:active{transform:scale(0.98)}
+.btn-outline{background:transparent;border:1.5px solid var(--border-dark);color:var(--text2);padding:9px 18px}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-xlight)}
+.btn-red{background:var(--red);color:white;padding:8px 16px}
+.btn-sm{padding:5px 12px;font-size:11px;font-weight:600}
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.3px;white-space:nowrap}
+.b-teal{background:var(--teal-light);color:var(--teal)}
+.b-amber{background:var(--amber-light);color:var(--amber)}
+.b-green{background:var(--green-light);color:var(--green)}
+.b-red{background:var(--red-light);color:var(--red)}
+.b-gray{background:#F1F5F9;color:var(--slate-light)}
+.sla-ok{color:var(--green);font-weight:600}
+.sla-warn{color:var(--amber);font-weight:600}
+.sla-over{color:var(--red);font-weight:600}
+
+/* ══════════════════════════════════════════
+   AUTH PAGES
+══════════════════════════════════════════ */
+.auth-wrap{min-height:100vh;display:flex;align-items:stretch}
+.auth-left{width:340px;flex-shrink:0;background:var(--teal);padding:3rem 2.5rem;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.auth-left::before{content:'';position:absolute;width:300px;height:300px;border-radius:50%;border:60px solid rgba(255,255,255,0.05);right:-100px;top:-80px}
+.auth-left::after{content:'';position:absolute;width:200px;height:200px;border-radius:50%;border:40px solid rgba(255,255,255,0.06);left:-60px;bottom:-60px}
+.ksum-logo-wrap{display:flex;flex-direction:column;gap:6px;z-index:1}
+.ksum-badge{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:8px;padding:6px 12px;font-size:10px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:1px;display:inline-block;width:fit-content;margin-bottom:8px}
+.auth-brand{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:white;line-height:1.15}
+.auth-brand span{color:rgba(255,255,255,0.6);font-size:13px;font-weight:400;display:block;margin-top:6px;font-family:'Plus Jakarta Sans',sans-serif}
+.auth-tagline{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.7;z-index:1}
+.auth-right{flex:1;display:flex;align-items:center;justify-content:center;padding:2rem;background:var(--bg)}
+.auth-card{background:var(--white);border-radius:var(--radius-xl);padding:2.25rem;width:100%;max-width:400px;box-shadow:var(--shadow-md);border:1px solid var(--border)}
+.auth-card-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:4px}
+.auth-card-sub{font-size:12px;color:var(--text2);margin-bottom:1.75rem;line-height:1.6}
+.auth-tabs{display:flex;background:var(--bg2);border-radius:var(--radius);padding:4px;gap:4px;margin-bottom:1.5rem}
+.atab{flex:1;padding:8px;text-align:center;font-size:12px;font-weight:600;color:var(--text2);border-radius:7px;cursor:pointer;transition:all .15s}
+.atab.on{background:var(--white);color:var(--teal);box-shadow:var(--shadow)}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--text2);margin-bottom:5px;letter-spacing:.3px;text-transform:uppercase}
+.otp-row{display:flex;gap:8px}
+.otp-row input{flex:1;text-align:center;font-size:20px;font-weight:700;letter-spacing:4px;padding:12px;border-radius:var(--radius);border:1.5px solid var(--border)}
+.otp-row input:focus{border-color:var(--teal)}
+.auth-switch{font-size:12px;color:var(--text2);text-align:center;margin-top:1rem}
+.auth-switch a{color:var(--teal);font-weight:600;cursor:pointer;text-decoration:none}
+.auth-switch a:hover{text-decoration:underline}
+.otp-timer{font-size:11px;color:var(--text3);text-align:center;margin-top:8px}
+.otp-box{background:var(--teal-xlight);border:1px solid var(--teal-light);border-radius:var(--radius);padding:12px 16px;margin-bottom:1rem;text-align:center}
+.otp-box .otp-code{font-size:28px;font-weight:700;color:var(--teal);letter-spacing:8px;font-family:monospace}
+.otp-box .otp-note{font-size:11px;color:var(--text2);margin-top:4px}
+.pin-row{display:flex;gap:10px;justify-content:center}
+.pin-row input{width:52px;height:52px;text-align:center;font-size:22px;font-weight:700;padding:0;border-radius:var(--radius)}
+.admin-lock{text-align:center;margin-bottom:1.5rem}
+.admin-lock-icon{width:56px;height:56px;background:var(--slate);border-radius:14px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.admin-lock-icon svg{width:26px;height:26px;fill:white}
+@media(max-width:680px){.auth-left{display:none}.auth-right{padding:1rem}}
+
+/* ══════════════════════════════════════════
+   EMPLOYEE PORTAL — light teal theme
+══════════════════════════════════════════ */
+.emp-topbar{background:var(--white);border-bottom:1px solid var(--border);padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50;box-shadow:var(--shadow)}
+.topbar-brand{display:flex;align-items:center;gap:10px}
+.topbar-logo{width:32px;height:32px;background:var(--teal);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.topbar-logo svg{width:18px;height:18px;fill:white}
+.brand-name{font-size:15px;font-weight:700;color:var(--text)}
+.brand-name small{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:500;color:var(--text3);display:block;margin-top:-2px}
+.user-chip{display:flex;align-items:center;gap:8px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--teal);flex-shrink:0}
+.uname{font-size:12px;color:var(--text2)}
+.emp-nav{background:var(--white);border-bottom:1px solid var(--border);display:flex;padding:0 1.5rem}
+.ntab{padding:13px 18px;font-size:12px;font-weight:600;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.ntab:hover{color:var(--teal)}
+.ntab.on{color:var(--teal);border-bottom-color:var(--teal)}
+.sec{display:none;padding:1.5rem}
+.sec.on{display:block}
+.page-header{margin-bottom:1.25rem}
+.page-header h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:3px}
+.page-header p{font-size:12px;color:var(--text2)}
+.form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.75rem;max-width:680px;box-shadow:var(--shadow)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.fg{grid-template-columns:1fr}}
+.ff{display:flex;flex-direction:column;gap:5px}
+.ff.full{grid-column:1/-1}
+.ff label{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.3px;text-transform:uppercase}
+.upload-zone{border:2px dashed var(--border-dark);border-radius:var(--radius);padding:1.5rem;text-align:center;cursor:pointer;background:var(--bg);transition:all .15s}
+.upload-zone:hover{border-color:var(--teal);background:var(--teal-xlight)}
+.upload-zone svg{width:24px;height:24px;fill:var(--text3);margin-bottom:6px}
+.upload-txt{font-size:12px;color:var(--text2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:var(--teal-xlight);border:1px solid var(--teal-light);border-radius:var(--radius);padding:4px 10px;font-size:11px;color:var(--teal);display:flex;align-items:center;gap:5px}
+.chip button{background:none;border:none;cursor:pointer;color:var(--text3);font-size:13px;line-height:1;padding:0}
+.form-footer{display:flex;justify-content:flex-end;gap:8px;margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--border)}
+.alert{padding:12px 16px;border-radius:var(--radius);font-size:12px;font-weight:600;margin-bottom:1rem;display:none;align-items:center;gap:8px}
+.alert.show{display:flex}
+.alert-ok{background:var(--green-light);border:1px solid #A7D9B9;color:var(--green)}
+.alert-err{background:var(--red-light);border:1px solid #F5C0BB;color:var(--red)}
+.tlist{display:flex;flex-direction:column;gap:10px;max-width:780px}
+.trow{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .15s;box-shadow:var(--shadow)}
+.trow:hover{border-color:var(--teal);transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.tinfo{flex:1;min-width:0}
+.ttitle{font-size:14px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tmeta{font-size:11px;color:var(--text2);margin-top:2px}
+.tsla{font-size:11px;margin-top:3px}
+.pbar{width:90px;height:4px;background:var(--bg2);border-radius:2px;overflow:hidden;margin-top:6px}
+.pfill{height:100%;border-radius:2px;transition:width .3s}
+.pf-teal{background:var(--teal)}.pf-amber{background:var(--amber)}.pf-green{background:var(--green)}
+.detail-panel{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;display:none;margin-top:12px;max-width:780px;box-shadow:var(--shadow)}
+.detail-panel.open{display:block}
+.dp-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.dp-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.dp-meta{font-size:11px;color:var(--text2);margin-top:3px}
+.dp-desc{font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.7;padding:12px;background:var(--bg);border-radius:var(--radius)}
+.timeline{border-left:2px solid var(--teal-light);margin-left:6px;padding-left:14px;margin-top:4px}
+.tl-item{position:relative;margin-bottom:14px}
+.tl-item::before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--teal);left:-20px;top:3px;border:2px solid var(--white);box-shadow:0 0 0 2px var(--teal-light)}
+.tl-t{font-size:10px;color:var(--text3);margin-bottom:2px;font-weight:600}
+.tl-m{font-size:12px;color:var(--text)}
+.empty-state{text-align:center;padding:3rem;color:var(--text2)}
+.empty-state svg{width:48px;height:48px;fill:var(--text3);margin-bottom:12px}
+.notif-list{display:flex;flex-direction:column;gap:10px;max-width:700px}
+.notif-item{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px;display:flex;align-items:flex-start;gap:12px;box-shadow:var(--shadow)}
+.notif-icon{width:36px;height:36px;border-radius:10px;background:var(--teal-light);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.notif-icon svg{width:18px;height:18px;fill:var(--teal)}
+.notif-title{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px}
+.notif-body{font-size:11px;color:var(--text2);line-height:1.6}
+.notif-time{font-size:10px;color:var(--text3);margin-top:3px;font-weight:600}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.filter-row input,.filter-row select{font-size:12px;padding:8px 12px}
+.filter-row input{max-width:240px}
+.filter-row select{max-width:160px}
+
+/* ══════════════════════════════════════════
+   IT ADMIN DASHBOARD — dark slate theme
+══════════════════════════════════════════ */
+#page-it{background:#0F1923;color:#E2E8F0}
+.it-topbar{background:#162230;border-bottom:1px solid rgba(255,255,255,0.06);padding:0 1.5rem;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.it-brand{display:flex;align-items:center;gap:10px}
+.it-logo{width:32px;height:32px;background:linear-gradient(135deg,#0B6E6E,#0D9B9B);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.it-logo svg{width:18px;height:18px;fill:white}
+.it-brand-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#F0F4F8}
+.it-brand-name small{font-family:'Plus Jakarta Sans',sans-serif;font-size:10px;font-weight:400;color:#64748B;display:block}
+.it-nav{background:#162230;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;padding:0 1.5rem}
+.it-ntab{padding:13px 18px;font-size:12px;font-weight:600;cursor:pointer;color:#64748B;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.it-ntab:hover{color:#94A3B8}
+.it-ntab.on{color:#5BCECE;border-bottom-color:#5BCECE}
+.it-sec{display:none;padding:1.5rem}
+.it-sec.on{display:block}
+.it-page-hdr{margin-bottom:1.25rem}
+.it-page-hdr h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:#F0F4F8;margin-bottom:3px}
+.it-page-hdr p{font-size:12px;color:#64748B}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.sc{background:#162230;border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:16px}
+.sc-lbl{font-size:11px;color:#64748B;margin-bottom:5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.sc-val{font-size:28px;font-weight:700;color:#F0F4F8}
+.sc-sub{font-size:10px;color:#475569;margin-top:2px}
+.sc.alert-stat{border-color:rgba(224,57,57,0.3);background:rgba(224,57,57,0.06)}
+.sc.alert-stat .sc-val{color:#FC8181}
+.dash-table{background:#162230;border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);overflow:hidden;overflow-x:auto}
+.dash-table table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed;min-width:780px}
+.dash-table th{background:#0F1923;padding:10px 12px;text-align:left;font-weight:700;font-size:10px;color:#475569;border-bottom:1px solid rgba(255,255,255,0.06);letter-spacing:.5px;text-transform:uppercase}
+.dash-table td{padding:12px;border-bottom:1px solid rgba(255,255,255,0.04);color:#CBD5E1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash-table tr:last-child td{border-bottom:none}
+.dash-table tr:hover td{background:rgba(255,255,255,0.02)}
+.it-act-btn{padding:4px 10px;font-size:10px;font-weight:700;border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius);cursor:pointer;background:transparent;color:#94A3B8;transition:all .15s}
+.it-act-btn:hover{background:rgba(255,255,255,0.05);color:#E2E8F0}
+.pdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.pd-h{background:#FC8181}.pd-m{background:#FBBF24}.pd-l{background:#6EE7B7}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){.charts-grid{grid-template-columns:1fr}}
+.chart-card{background:#162230;border:1px solid rgba(255,255,255,0.06);border-radius:var(--radius-lg);padding:1.25rem}
+.chart-card.full{grid-column:1/-1}
+.chart-lbl{font-size:12px;font-weight:700;color:#CBD5E1;margin-bottom:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:#64748B}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+.it-filter-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:1.25rem}
+.it-filter-row input,.it-filter-row select{font-size:12px;padding:7px 11px;background:#0F1923;border-color:rgba(255,255,255,0.1);color:#CBD5E1;border-radius:var(--radius)}
+.it-filter-row input:focus,.it-filter-row select:focus{border-color:#5BCECE}
+.it-filter-row input{max-width:220px}
+.it-filter-row select option{background:#162230}
+.btn-export{padding:7px 14px;background:rgba(91,206,206,0.1);border:1px solid rgba(91,206,206,0.3);color:#5BCECE;border-radius:var(--radius);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}
+.btn-export:hover{background:rgba(91,206,206,0.2)}
+.it-notif-list{display:flex;flex-direction:column;gap:8px;max-width:720px}
+.it-notif-item{background:#0F1923;border:1px solid rgba(255,255,255,0.05);border-radius:var(--radius-lg);padding:12px 14px;display:flex;align-items:flex-start;gap:12px}
+.it-notif-icon{width:32px;height:32px;border-radius:9px;background:rgba(91,206,206,0.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.it-notif-icon svg{width:16px;height:16px;fill:#5BCECE}
+.it-notif-title{font-size:12px;font-weight:700;color:#CBD5E1;margin-bottom:2px}
+.it-notif-sub{font-size:11px;color:#64748B}
+.it-notif-time{font-size:10px;color:#334155;margin-top:3px;font-weight:600}
+
+/* ══════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════ */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;align-items:center;justify-content:center;padding:1.5rem}
+.modal-overlay.open{display:flex}
+.modal-card{background:var(--white);border-radius:var(--radius-xl);padding:1.75rem;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.it-modal .modal-card{background:#162230;border:1px solid rgba(255,255,255,0.1)}
+.modal-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--text);margin-bottom:3px}
+.it-modal .modal-title{color:#F0F4F8}
+.modal-sub{font-size:12px;color:var(--text2);margin-bottom:1.25rem}
+.it-modal .modal-sub{color:#64748B}
+.mf{margin-bottom:1rem}
+.mf label{font-size:11px;font-weight:700;color:var(--text2);display:block;margin-bottom:5px;letter-spacing:.3px;text-transform:uppercase}
+.it-modal .mf label{color:#475569}
+.mf select,.mf textarea,.mf input{width:100%}
+.it-modal .mf select,.it-modal .mf input,.it-modal .mf textarea{background:#0F1923;border-color:rgba(255,255,255,0.1);color:#CBD5E1}
+.it-modal .mf select option{background:#162230}
+.modal-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border)}
+.it-modal .modal-acts{border-top-color:rgba(255,255,255,0.06)}
+.btn-it-save{padding:9px 20px;background:linear-gradient(135deg,#0B6E6E,#0D9B9B);color:white;border:none;border-radius:var(--radius);font-size:13px;font-weight:700;cursor:pointer}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--slate);color:white;padding:12px 18px;border-radius:var(--radius-lg);font-size:13px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.2);z-index:999;transform:translateY(80px);opacity:0;transition:all .3s;max-width:320px}
+.toast.show{transform:none;opacity:1}
+
+/* ══════════════════════════════════════════
+   STEP INDICATORS
+══════════════════════════════════════════ */
+.step-indicator{display:flex;align-items:center;gap:8px;margin-bottom:1.5rem}
+.step-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.step-dot.done{background:var(--teal);color:white}
+.step-dot.active{background:var(--teal-light);color:var(--teal);border:2px solid var(--teal)}
+.step-dot.idle{background:var(--bg2);color:var(--text3)}
+.step-line{flex:1;height:2px;background:var(--border)}
+.step-line.done{background:var(--teal)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     PAGE: ENTRY (Role Selection)
+════════════════════════════════════════ -->
+<div id="page-entry" class="page active">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="ksum-logo-wrap">
+        <div class="ksum-badge">KERALA STARTUP MISSION</div>
+        <div class="auth-brand">KSUM<br>IT Sahayi<span>Internal IT Support Platform</span></div>
+      </div>
+      <div class="auth-tagline">Raising a support request takes less than 2 minutes. Our IT team will handle the rest — from hardware repairs to software access.</div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card" style="max-width:380px">
+        <div class="auth-card-title">Welcome</div>
+        <div class="auth-card-sub">Select how you'd like to sign in to continue</div>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:0.5rem">
+          <button class="btn-teal" style="width:100%;padding:14px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:10px" onclick="showPage('page-emp-auth');showAuthView('emp-login')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+            Sign in as Employee
+          </button>
+          <button class="btn-outline" style="width:100%;padding:13px;font-size:13px;display:flex;align-items:center;justify-content:center;gap:10px" onclick="showPage('page-it-auth')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            IT Team Admin Access
+          </button>
+        </div>
+        <div class="auth-switch" style="margin-top:1.5rem">New employee? <a onclick="showPage('page-emp-auth');showAuthView('emp-signup')">Create your account</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: EMPLOYEE AUTH
+════════════════════════════════════════ -->
+<div id="page-emp-auth" class="page">
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="ksum-logo-wrap">
+        <div class="ksum-badge">KERALA STARTUP MISSION</div>
+        <div class="auth-brand">KSUM<br>IT Sahayi<span>Internal IT Support Platform</span></div>
+      </div>
+      <div class="auth-tagline">Log in with your KSUM email. A one-time password will be sent for secure, passwordless access.</div>
+    </div>
+    <div class="auth-right">
+
+      <!-- SIGN UP -->
+      <div id="emp-signup" class="auth-card hidden">
+        <div class="auth-card-title">Create account</div>
+        <div class="auth-card-sub">Register as a KSUM employee to raise IT support tickets</div>
+        <div class="step-indicator" id="signup-steps">
+          <div class="step-dot active" id="sd1">1</div>
+          <div class="step-line" id="sl1"></div>
+          <div class="step-dot idle" id="sd2">2</div>
+        </div>
+        <div id="signup-step1">
+          <div class="form-group"><label>Full name</label><input type="text" id="su-name" placeholder="e.g. Arjun Krishnan"/></div>
+          <div class="form-group"><label>Employee ID</label><input type="text" id="su-empid" placeholder="e.g. KSUM-2024-042"/></div>
+          <div class="form-group"><label>Email address</label><input type="email" id="su-email" placeholder="you@startupmission.in"/></div>
+          <div class="form-group"><label>Department</label>
+            <select id="su-dept">
+              <option value="">Select department…</option>
+              <option>Programmes</option><option>Finance</option><option>HR</option>
+              <option>Technology</option><option>Communications</option><option>Operations</option><option>Administration</option>
+            </select>
+          </div>
+          <button class="btn-teal" style="width:100%;padding:11px" onclick="signupStep1()">Continue →</button>
+        </div>
+        <div id="signup-step2" class="hidden">
+          <div id="su-otp-display" class="otp-box">
+            <div class="otp-note" style="margin-bottom:6px;font-weight:600;color:var(--text2)">Your OTP (simulated)</div>
+            <div class="otp-code" id="su-otp-val">——</div>
+            <div class="otp-note">Sent to <span id="su-otp-email"></span></div>
+          </div>
+          <div class="form-group"><label>Enter the 6-digit OTP</label>
+            <div class="otp-row"><input type="text" id="su-otp" maxlength="6" placeholder="······" style="letter-spacing:6px;font-size:18px;font-weight:700;text-align:center"/></div>
+          </div>
+          <button class="btn-teal" style="width:100%;padding:11px" onclick="signupVerifyOTP()">Create account</button>
+        </div>
+        <div class="auth-switch" style="margin-top:1rem">Already have an account? <a onclick="showAuthView('emp-login')">Sign in</a></div>
+        <div class="auth-switch"><a onclick="showPage('page-entry')">← Back to home</a></div>
+      </div>
+
+      <!-- LOGIN -->
+      <div id="emp-login" class="auth-card hidden">
+        <div class="auth-card-title">Employee sign in</div>
+        <div class="auth-card-sub">Enter your registered KSUM email to receive a one-time password</div>
+        <div id="login-step1">
+          <div class="form-group"><label>Email address</label><input type="email" id="li-email" placeholder="you@startupmission.in"/></div>
+          <button class="btn-teal" style="width:100%;padding:11px" onclick="loginSendOTP()">Send OTP</button>
+        </div>
+        <div id="login-step2" class="hidden">
+          <div id="li-otp-display" class="otp-box">
+            <div class="otp-note" style="margin-bottom:6px;font-weight:600;color:var(--text2)">Your OTP (simulated)</div>
+            <div class="otp-code" id="li-otp-val">——</div>
+            <div class="otp-note">Sent to <span id="li-otp-email"></span></div>
+          </div>
+          <div class="form-group"><label>Enter OTP</label>
+            <input type="text" id="li-otp" maxlength="6" placeholder="Enter 6-digit code" style="letter-spacing:6px;font-size:18px;font-weight:700;text-align:center"/>
+          </div>
+          <button class="btn-teal" style="width:100%;padding:11px;margin-bottom:8px" onclick="loginVerifyOTP()">Sign in</button>
+          <div class="otp-timer"><a style="color:var(--teal);cursor:pointer;font-weight:600" onclick="loginSendOTP()">Resend OTP</a></div>
+        </div>
+        <div id="login-err" class="alert alert-err" style="margin-top:10px">Email not found. Please sign up first.</div>
+        <div class="auth-switch" style="margin-top:1rem">New here? <a onclick="showAuthView('emp-signup')">Create account</a></div>
+        <div class="auth-switch"><a onclick="showPage('page-entry')">← Back</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: IT ADMIN AUTH
+════════════════════════════════════════ -->
+<div id="page-it-auth" class="page">
+  <div class="auth-wrap" style="background:#0F1923">
+    <div class="auth-left" style="background:linear-gradient(160deg,#0F2A2A,#0B1A1A)">
+      <div class="ksum-logo-wrap">
+        <div class="ksum-badge" style="background:rgba(91,206,206,0.1);border-color:rgba(91,206,206,0.25);color:#5BCECE">KERALA STARTUP MISSION</div>
+        <div class="auth-brand">KSUM<br>IT Sahayi<span style="color:rgba(255,255,255,0.4)">Admin Dashboard</span></div>
+      </div>
+      <div class="auth-tagline" style="color:rgba(255,255,255,0.4)">Restricted to authorized IT personnel only. All access is logged and monitored.</div>
+    </div>
+    <div class="auth-right" style="background:#0F1923">
+      <div class="auth-card" style="background:#162230;border-color:rgba(255,255,255,0.08)">
+        <div class="admin-lock">
+          <div class="admin-lock-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+          </div>
+          <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#F0F4F8;margin-bottom:4px">IT Admin Access</div>
+          <div style="font-size:12px;color:#475569">Enter your Admin PIN to continue</div>
+        </div>
+
+        <div id="it-auth-main">
+          <div class="form-group" style="margin-bottom:1.5rem">
+            <label style="color:#475569;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;display:block;margin-bottom:8px;text-align:center">Admin PIN</label>
+            <div class="pin-row">
+              <input type="password" maxlength="1" class="pin-input" id="pin1" oninput="pinNext(this,'pin2')" style="background:#0F1923;border-color:rgba(255,255,255,0.1);color:#F0F4F8"/>
+              <input type="password" maxlength="1" class="pin-input" id="pin2" oninput="pinNext(this,'pin3')" style="background:#0F1923;border-color:rgba(255,255,255,0.1);color:#F0F4F8"/>
+              <input type="password" maxlength="1" class="pin-input" id="pin3" oninput="pinNext(this,'pin4')" style="background:#0F1923;border-color:rgba(255,255,255,0.1);color:#F0F4F8"/>
+              <input type="password" maxlength="1" class="pin-input" id="pin4" oninput="pinNext(this,null)" style="background:#0F1923;border-color:rgba(255,255,255,0.1);color:#F0F4F8"/>
+            </div>
+          </div>
+          <div id="pin-err" class="alert alert-err hidden" style="margin-bottom:1rem">Incorrect PIN. Please try again.</div>
+          <button class="btn-it-save" style="width:100%;padding:11px;font-size:14px" onclick="verifyAdminPin()">Access Dashboard</button>
+          <div style="margin-top:12px;font-size:11px;color:#334155;text-align:center">Default PIN: <strong style="color:#5BCECE">9876</strong> (change in Settings)</div>
+        </div>
+
+        <div id="it-reg-form" class="hidden">
+          <div style="font-size:13px;color:#94A3B8;margin-bottom:1.25rem;text-align:center">First time? Set up your admin account</div>
+          <div class="form-group"><label style="color:#475569;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;display:block;margin-bottom:5px">Full name</label><input type="text" id="it-name" placeholder="IT Admin Name" style="background:#0F1923;border-color:rgba(255,255,255,0.1);color:#F0F4F8"/></div>
+          <div class="form-group"><label style="color:#475569;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;display:block;margin-bottom:5px">Email</label><input type="email" id="it-email" placeholder="it@startupmission.in" style="background:#0F1923;border-color:rgba(255,255,255,0.1);color:#F0F4F8"/></div>
+          <button class="btn-it-save" style="width:100%;padding:11px" onclick="registerAdmin()">Register & Enter</button>
+        </div>
+        <div class="auth-switch" style="margin-top:1rem"><a style="color:#334155;font-size:11px;cursor:pointer" onclick="showPage('page-entry')">← Back to home</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: EMPLOYEE PORTAL
+════════════════════════════════════════ -->
+<div id="page-emp" class="page">
+  <div class="emp-topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg></div>
+      <div>
+        <div class="brand-name">IT Sahayi<small>KSUM · Kerala Startup Mission</small></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="user-chip">
+        <div class="avatar" id="emp-avatar-init">AJ</div>
+        <span class="uname" id="emp-display-name">—</span>
+      </div>
+      <button class="btn-outline btn-sm" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <div class="emp-nav">
+    <div class="ntab on" onclick="empTab('e-new',this)">Raise Ticket</div>
+    <div class="ntab" onclick="empTab('e-mine',this);renderEmpTickets()">My Tickets</div>
+    <div class="ntab" onclick="empTab('e-notif',this);renderEmpNotif()">Notifications <span id="notif-count" style="background:var(--teal);color:white;border-radius:99px;padding:1px 6px;font-size:9px;margin-left:4px;display:none">0</span></div>
+  </div>
+
+  <div id="e-new" class="sec on">
+    <div class="page-header">
+      <h2>Raise a Support Ticket</h2>
+      <p>Describe your IT issue and our team will get back to you quickly</p>
+    </div>
+    <div id="emp-ok" class="alert alert-ok">✓ Your ticket has been submitted. You'll receive updates in Notifications.</div>
+    <div id="emp-err" class="alert alert-err">✗ Please fill in all required fields.</div>
+    <div class="form-card">
+      <div class="fg">
+        <div class="ff full"><label>Issue title *</label><input type="text" id="f-title" placeholder="e.g. Laptop screen cracked, unable to access VPN…"/></div>
+        <div class="ff"><label>Help type *</label>
+          <select id="f-type">
+            <option value="">Select…</option>
+            <option>Hardware – Laptop / Desktop</option>
+            <option>Hardware – Peripherals</option>
+            <option>Software – Installation</option>
+            <option>Software – Access / Permissions</option>
+            <option>Network / Connectivity</option>
+            <option>Email / Calendar</option>
+            <option>Account / Password</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="ff"><label>Priority *</label>
+          <select id="f-priority">
+            <option value="">Select…</option>
+            <option value="High">High – Completely blocked</option>
+            <option value="Medium">Medium – Affecting my work</option>
+            <option value="Low">Low – Minor issue</option>
+          </select>
+        </div>
+        <div class="ff full"><label>Description *</label><textarea id="f-desc" placeholder="What happened? When did it start? What have you already tried?"></textarea></div>
+        <div class="ff full">
+          <label>Attachments (photos / videos)</label>
+          <div class="upload-zone" onclick="document.getElementById('f-files').click()">
+            <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+            <div class="upload-txt">Click to attach photos or videos · PNG, JPG, MP4 · up to 50 MB each</div>
+          </div>
+          <input type="file" id="f-files" accept="image/*,video/*" multiple style="display:none" onchange="handleFiles(this)"/>
+          <div class="chips" id="file-chips"></div>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button class="btn-outline" onclick="clearForm()">Clear</button>
+        <button class="btn-teal" onclick="submitTicket()">Submit request</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="e-mine" class="sec">
+    <div class="page-header"><h2>My Tickets</h2><p>Track the status and progress of your support requests</p></div>
+    <div class="filter-row">
+      <input type="text" id="emp-search" placeholder="Search tickets…" oninput="renderEmpTickets()"/>
+      <select id="emp-fil" onchange="renderEmpTickets()">
+        <option value="">All statuses</option>
+        <option>Open</option><option>In Progress</option><option>Resolved</option>
+      </select>
+    </div>
+    <div class="tlist" id="emp-tlist"></div>
+    <div class="detail-panel" id="emp-detail">
+      <div class="dp-hdr">
+        <div><div class="dp-title" id="dp-title"></div><div class="dp-meta" id="dp-meta"></div></div>
+        <button class="btn-outline btn-sm" onclick="document.getElementById('emp-detail').classList.remove('open')">Close</button>
+      </div>
+      <div class="dp-desc" id="dp-desc"></div>
+      <div style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px">Timeline</div>
+      <div class="timeline" id="dp-timeline"></div>
+    </div>
+  </div>
+
+  <div id="e-notif" class="sec">
+    <div class="page-header"><h2>Notifications</h2><p>Updates on your tickets sent by the IT team</p></div>
+    <div class="notif-list" id="emp-notif-list"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: IT ADMIN DASHBOARD
+════════════════════════════════════════ -->
+<div id="page-it" class="page">
+  <div class="it-topbar">
+    <div class="it-brand">
+      <div class="it-logo"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 11H7v-2h8v2zm3-4H7V9h11v2z"/></svg></div>
+      <div><div class="it-brand-name">IT Sahayi<small>KSUM · Admin Dashboard</small></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div class="avatar" style="background:rgba(91,206,206,0.15);color:#5BCECE" id="it-avatar-init">IT</div>
+        <span style="font-size:12px;color:#64748B" id="it-display-name">Admin</span>
+      </div>
+      <button style="padding:5px 12px;font-size:11px;font-weight:600;background:transparent;border:1px solid rgba(255,255,255,0.1);color:#64748B;border-radius:var(--radius)" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <div class="it-nav">
+    <div class="it-ntab on" onclick="itTab('it-tickets',this)">All Tickets</div>
+    <div class="it-ntab" onclick="itTab('it-analytics',this);renderCharts()">Analytics</div>
+    <div class="it-ntab" onclick="itTab('it-notif-sec',this);renderItNotif()">Notification Log</div>
+  </div>
+
+  <div id="it-tickets" class="it-sec on">
+    <div class="it-page-hdr"><h2>Ticket Management</h2><p>All employee support requests across KSUM</p></div>
+    <div class="stat-grid" id="stat-grid"></div>
+    <div class="it-filter-row">
+      <input type="text" id="it-search" placeholder="Search tickets, employees…" oninput="renderDash()" style="max-width:220px"/>
+      <select id="it-fil-status" onchange="renderDash()"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select>
+      <select id="it-fil-priority" onchange="renderDash()"><option value="">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+      <select id="it-fil-type" onchange="renderDash()"><option value="">All types</option><option>Hardware</option><option>Software</option><option>Network</option><option>Account</option><option>Other</option></select>
+      <button class="btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+    </div>
+    <div class="dash-table">
+      <table>
+        <thead><tr>
+          <th style="width:70px">ID</th>
+          <th style="width:165px">Title</th>
+          <th style="width:80px">Type</th>
+          <th style="width:70px">Priority</th>
+          <th style="width:90px">Status</th>
+          <th style="width:95px">SLA</th>
+          <th style="width:85px">Employee</th>
+          <th style="width:75px">Assigned</th>
+          <th style="width:75px">Action</th>
+        </tr></thead>
+        <tbody id="it-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="it-analytics" class="it-sec">
+    <div class="it-page-hdr"><h2>Analytics</h2><p>Live metrics across all support tickets</p></div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-lbl">By status</div>
+        <div class="legend" id="leg-status"></div>
+        <div style="position:relative;height:180px"><canvas id="chart-status" role="img" aria-label="Tickets by status">Status breakdown.</canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-lbl">By priority</div>
+        <div class="legend" id="leg-priority"></div>
+        <div style="position:relative;height:180px"><canvas id="chart-priority" role="img" aria-label="Tickets by priority">Priority breakdown.</canvas></div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-lbl">Tickets submitted — last 7 days</div>
+        <div style="position:relative;height:180px"><canvas id="chart-trend" role="img" aria-label="Daily ticket volume">Daily ticket volume.</canvas></div>
+      </div>
+      <div class="chart-card full">
+        <div class="chart-lbl">SLA compliance by type (%)</div>
+        <div style="position:relative;height:160px"><canvas id="chart-sla" role="img" aria-label="SLA compliance by type">SLA compliance.</canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="it-notif-sec" class="it-sec">
+    <div class="it-page-hdr"><h2>Notification Log</h2><p>All emails sent to employees for ticket events</p></div>
+    <div class="it-notif-list" id="it-notif-list"></div>
+  </div>
+</div>
+
+<!-- UPDATE MODAL (IT) -->
+<div class="modal-overlay it-modal" id="update-modal">
+  <div class="modal-card">
+    <div class="modal-title">Update ticket <span id="m-id" style="color:#5BCECE"></span></div>
+    <div class="modal-sub" id="m-sub"></div>
+    <div class="mf"><label>Status</label><select id="m-status"><option>Open</option><option>In Progress</option><option>Resolved</option><option>Closed</option></select></div>
+    <div class="mf"><label>Assigned to</label><select id="m-assign"><option>Unassigned</option><option>Rajan M.</option><option>Priya K.</option><option>Suresh T.</option><option>Meena R.</option><option>Abhijith V.</option></select></div>
+    <div class="mf"><label>SLA due date</label><input type="date" id="m-sla"/></div>
+    <div class="mf"><label>Update note (sent to employee)</label><textarea id="m-note" placeholder="Progress note visible to the employee…"></textarea></div>
+    <div class="modal-acts">
+      <button class="btn-outline" style="color:#64748B;border-color:rgba(255,255,255,0.1)" onclick="closeModal()">Cancel</button>
+      <button class="btn-it-save" onclick="saveUpdate()">Save &amp; Notify</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ════════════════════════════════════════
+// STORAGE LAYER — localStorage per user
+// ════════════════════════════════════════
+const DB = {
+  get:(k)=>{try{return JSON.parse(localStorage.getItem(k))||null}catch{return null}},
+  set:(k,v)=>localStorage.setItem(k,JSON.stringify(v)),
+  del:(k)=>localStorage.removeItem(k),
+};
+
+function getUsers(){return DB.get('ksum_users')||{}}
+function saveUsers(u){DB.set('ksum_users',u)}
+function getTickets(){return DB.get('ksum_tickets')||[]}
+function saveTickets(t){DB.set('ksum_tickets',t)}
+function getNotifs(){return DB.get('ksum_notifs')||[]}
+function saveNotifs(n){DB.set('ksum_notifs',n)}
+function getSession(){return DB.get('ksum_session')||null}
+function setSession(s){DB.set('ksum_session',s)}
+function clearSession(){DB.del('ksum_session')}
+
+// Admin PIN stored in localStorage (default 9876)
+function getAdminPin(){return DB.get('ksum_admin_pin')||'9876'}
+
+// ════════════════════════════════════════
+// NAVIGATION
+// ════════════════════════════════════════
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function showAuthView(id){
+  ['emp-signup','emp-login'].forEach(v=>{
+    document.getElementById(v).classList.toggle('hidden',v!==id);
+  });
+}
+function empTab(id,el){
+  document.querySelectorAll('#page-emp .ntab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('#page-emp .sec').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+function itTab(id,el){
+  document.querySelectorAll('#page-it .it-ntab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('#page-it .it-sec').forEach(s=>s.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(id).classList.add('on');
+}
+function logout(){
+  clearSession();
+  chartsRendered=false;
+  showPage('page-entry');
+}
+
+// ════════════════════════════════════════
+// TOAST
+// ════════════════════════════════════════
+let toastTimer;
+function showToast(msg,type='ok'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=type==='ok'?'#0B6E6E':type==='err'?'#C0392B':'#1E293B';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ════════════════════════════════════════
+// OTP GENERATION (simulated)
+// ════════════════════════════════════════
+let pendingOTP='';
+let pendingSignupData={};
+let pendingLoginEmail='';
+
+function genOTP(){return String(Math.floor(100000+Math.random()*900000));}
+
+// ════════════════════════════════════════
+// EMPLOYEE SIGNUP
+// ════════════════════════════════════════
+function signupStep1(){
+  const name=document.getElementById('su-name').value.trim();
+  const empid=document.getElementById('su-empid').value.trim();
+  const email=document.getElementById('su-email').value.trim().toLowerCase();
+  const dept=document.getElementById('su-dept').value;
+  if(!name||!empid||!email||!dept){showToast('Please fill in all fields','err');return;}
+  if(!email.includes('@')){showToast('Please enter a valid email','err');return;}
+  const users=getUsers();
+  if(users[email]){showToast('This email is already registered. Please sign in.','err');return;}
+  pendingSignupData={name,empid,email,dept};
+  pendingOTP=genOTP();
+  document.getElementById('su-otp-val').textContent=pendingOTP;
+  document.getElementById('su-otp-email').textContent=email;
+  document.getElementById('signup-step1').classList.add('hidden');
+  document.getElementById('signup-step2').classList.remove('hidden');
+  document.getElementById('sd1').className='step-dot done';document.getElementById('sd1').textContent='✓';
+  document.getElementById('sl1').classList.add('done');
+  document.getElementById('sd2').className='step-dot active';
+  showToast('OTP generated (shown above for demo)');
+}
+function signupVerifyOTP(){
+  const entered=document.getElementById('su-otp').value.trim();
+  if(entered!==pendingOTP){showToast('Incorrect OTP. Please try again.','err');return;}
+  const users=getUsers();
+  users[pendingSignupData.email]={...pendingSignupData,role:'employee',createdAt:new Date().toISOString()};
+  saveUsers(users);
+  setSession({email:pendingSignupData.email,role:'employee',name:pendingSignupData.name});
+  enterEmpPortal(pendingSignupData);
+  showToast('Account created! Welcome to IT Sahayi 👋');
+}
+
+// ════════════════════════════════════════
+// EMPLOYEE LOGIN
+// ════════════════════════════════════════
+function loginSendOTP(){
+  const email=document.getElementById('li-email').value.trim().toLowerCase();
+  if(!email){showToast('Please enter your email','err');return;}
+  const users=getUsers();
+  const errEl=document.getElementById('login-err');
+  if(!users[email]){errEl.classList.add('show');return;}
+  errEl.classList.remove('show');
+  pendingLoginEmail=email;
+  pendingOTP=genOTP();
+  document.getElementById('li-otp-val').textContent=pendingOTP;
+  document.getElementById('li-otp-email').textContent=email;
+  document.getElementById('login-step1').classList.add('hidden');
+  document.getElementById('login-step2').classList.remove('hidden');
+  showToast('OTP generated (shown above for demo)');
+}
+function loginVerifyOTP(){
+  const entered=document.getElementById('li-otp').value.trim();
+  if(entered!==pendingOTP){showToast('Incorrect OTP. Try again.','err');return;}
+  const users=getUsers();
+  const user=users[pendingLoginEmail];
+  setSession({email:pendingLoginEmail,role:'employee',name:user.name});
+  enterEmpPortal(user);
+}
+function enterEmpPortal(user){
+  const initials=user.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('emp-avatar-init').textContent=initials;
+  document.getElementById('emp-display-name').textContent=user.name;
+  // reset form & nav
+  document.querySelectorAll('#page-emp .ntab').forEach(t=>t.classList.remove('on'));
+  document.querySelector('#page-emp .ntab').classList.add('on');
+  document.querySelectorAll('#page-emp .sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('e-new').classList.add('on');
+  clearForm();
+  showPage('page-emp');
+  updateNotifCount();
+}
+
+// ════════════════════════════════════════
+// IT ADMIN AUTH
+// ════════════════════════════════════════
+function pinNext(el,nextId){
+  if(el.value&&nextId)document.getElementById(nextId).focus();
+  if(!nextId&&el.value)verifyAdminPin();
+}
+function verifyAdminPin(){
+  const pin=['pin1','pin2','pin3','pin4'].map(id=>document.getElementById(id).value).join('');
+  const adminPin=getAdminPin();
+  if(pin===adminPin){
+    // check if admin registered
+    const users=getUsers();
+    const adminUser=Object.values(users).find(u=>u.role==='admin');
+    if(!adminUser){
+      document.getElementById('it-auth-main').classList.add('hidden');
+      document.getElementById('it-reg-form').classList.remove('hidden');
+    } else {
+      setSession({email:adminUser.email,role:'admin',name:adminUser.name});
+      enterITDash(adminUser);
+    }
+  } else {
+    document.getElementById('pin-err').classList.remove('hidden');
+    ['pin1','pin2','pin3','pin4'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('pin1').focus();
+    setTimeout(()=>document.getElementById('pin-err').classList.add('hidden'),3000);
+  }
+}
+function registerAdmin(){
+  const name=document.getElementById('it-name').value.trim();
+  const email=document.getElementById('it-email').value.trim().toLowerCase();
+  if(!name||!email){showToast('Please fill in all fields','err');return;}
+  const users=getUsers();
+  users[email]={name,email,role:'admin',createdAt:new Date().toISOString()};
+  saveUsers(users);
+  setSession({email,role:'admin',name});
+  enterITDash({name,email});
+}
+function enterITDash(user){
+  const initials=user.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('it-avatar-init').textContent=initials;
+  document.getElementById('it-display-name').textContent=user.name;
+  document.querySelectorAll('#page-it .it-ntab').forEach(t=>t.classList.remove('on'));
+  document.querySelector('#page-it .it-ntab').classList.add('on');
+  document.querySelectorAll('#page-it .it-sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById('it-tickets').classList.add('on');
+  chartsRendered=false;
+  renderStats();
+  renderDash();
+  showPage('page-it');
+}
+
+// ════════════════════════════════════════
+// TICKET FORM
+// ════════════════════════════════════════
+function clearForm(){
+  ['f-title','f-type','f-priority','f-desc'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const fc=document.getElementById('file-chips');if(fc)fc.innerHTML='';
+}
+function handleFiles(inp){
+  const chips=document.getElementById('file-chips');
+  Array.from(inp.files).forEach(f=>{
+    const c=document.createElement('div');c.className='chip';
+    c.innerHTML=(f.type.startsWith('video')?'🎬':'🖼️')+' '+f.name.substring(0,22)+(f.name.length>22?'…':'')+' <button onclick="this.parentElement.remove()">×</button>';
+    chips.appendChild(c);
+  });
+  inp.value='';
+}
+function submitTicket(){
+  const title=document.getElementById('f-title').value.trim();
+  const type=document.getElementById('f-type').value;
+  const priority=document.getElementById('f-priority').value;
+  const desc=document.getElementById('f-desc').value.trim();
+  const errEl=document.getElementById('emp-err');
+  const okEl=document.getElementById('emp-ok');
+  if(!title||!type||!priority||!desc){flash(errEl);return;}
+  const session=getSession();
+  const users=getUsers();
+  const user=users[session.email];
+  const tickets=getTickets();
+  const id='TKT-'+String(tickets.length+1).padStart(3,'0');
+  const slaDays=priority==='High'?1:priority==='Medium'?3:7;
+  const sla=addDays(todayStr(),slaDays);
+  const tLabel=type.split('–')[0].trim();
+  const ts=fmtNow();
+  const ticket={
+    id,title,type:tLabel,priority,status:'Open',
+    createdAt:new Date().toISOString(),date:todayStr(),
+    empEmail:session.email,empName:user.name,empDept:user.dept||'',
+    assigned:'Unassigned',sla,
+    timeline:[{t:ts,m:'Ticket submitted by '+user.name}],
+    attachments:document.getElementById('file-chips').children.length
+  };
+  tickets.push(ticket);
+  saveTickets(tickets);
+  // push notification
+  pushNotif(session.email,`Your ticket ${id} has been received`,'We received your support request: "'+title+'". Our IT team will review it shortly.',true);
+  clearForm();
+  flash(okEl);
+  updateNotifCount();
+}
+function flash(el){el.classList.add('show');setTimeout(()=>el.classList.remove('show'),4500)}
+
+// ════════════════════════════════════════
+// EMPLOYEE TICKETS VIEW
+// ════════════════════════════════════════
+function renderEmpTickets(){
+  const session=getSession();if(!session)return;
+  const q=(document.getElementById('emp-search')?.value||'').toLowerCase();
+  const fs=(document.getElementById('emp-fil')?.value||'').toLowerCase();
+  const all=getTickets().filter(t=>t.empEmail===session.email);
+  const filtered=all.filter(t=>
+    (!q||t.title.toLowerCase().includes(q)||t.id.toLowerCase().includes(q))&&
+    (!fs||t.status.toLowerCase()===fs)
+  ).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  const list=document.getElementById('emp-tlist');
+  if(!filtered.length){
+    list.innerHTML=`<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg><p>No tickets found</p><p style="font-size:12px;margin-top:4px">Try raising a new support request</p></div>`;
+    return;
+  }
+  list.innerHTML=filtered.map(t=>{
+    const prog=t.status==='Resolved'||t.status==='Closed'?100:t.status==='In Progress'?55:10;
+    const pc=t.status==='Resolved'||t.status==='Closed'?'pf-green':t.status==='In Progress'?'pf-amber':'pf-teal';
+    const sb=t.status==='Resolved'?'b-green':t.status==='In Progress'?'b-amber':t.status==='Closed'?'b-gray':'b-teal';
+    const sla=slaStatus(t.sla,t.status);
+    return`<div class="trow" onclick="showEmpDetail('${t.id}')">
+      <div class="tinfo">
+        <div class="ttitle">${t.title}</div>
+        <div class="tmeta">${t.id} · ${t.type} · ${fmtDate(t.date)}</div>
+        <div class="tsla ${sla.cls}">SLA: ${sla.label}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0">
+        <span class="badge ${sb}">${t.status}</span>
+        <div class="pbar"><div class="pfill ${pc}" style="width:${prog}%"></div></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function showEmpDetail(id){
+  const t=getTickets().find(x=>x.id===id);if(!t)return;
+  document.getElementById('dp-title').textContent=t.id+' — '+t.title;
+  document.getElementById('dp-meta').textContent=t.type+' · Priority: '+t.priority+' · Assigned: '+t.assigned;
+  document.getElementById('dp-desc').textContent=t.desc||'No description provided.';
+  document.getElementById('dp-timeline').innerHTML=t.timeline.map(tl=>`<div class="tl-item"><div class="tl-t">${tl.t}</div><div class="tl-m">${tl.m}</div></div>`).join('');
+  document.getElementById('emp-detail').classList.add('open');
+}
+
+// ════════════════════════════════════════
+// NOTIFICATIONS
+// ════════════════════════════════════════
+function pushNotif(toEmail,subject,body,isNew=false){
+  const notifs=getNotifs();
+  notifs.unshift({toEmail,subject,body,time:fmtNow(),isNew});
+  saveNotifs(notifs);
+}
+function updateNotifCount(){
+  const session=getSession();if(!session||session.role!=='employee')return;
+  const unread=getNotifs().filter(n=>n.toEmail===session.email&&n.isNew).length;
+  const badge=document.getElementById('notif-count');
+  if(unread>0){badge.style.display='inline';badge.textContent=unread;}
+  else{badge.style.display='none';}
+}
+function renderEmpNotif(){
+  const session=getSession();if(!session)return;
+  // Mark all as read
+  const notifs=getNotifs();
+  notifs.forEach(n=>{if(n.toEmail===session.email)n.isNew=false;});
+  saveNotifs(notifs);
+  updateNotifCount();
+  const mine=notifs.filter(n=>n.toEmail===session.email);
+  const list=document.getElementById('emp-notif-list');
+  if(!mine.length){
+    list.innerHTML='<div class="empty-state"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><p>No notifications yet</p></div>';
+    return;
+  }
+  list.innerHTML=mine.map(n=>`<div class="notif-item">
+    <div class="notif-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+    <div><div class="notif-title">${n.subject}</div><div class="notif-body">${n.body}</div><div class="notif-time">${n.time}</div></div>
+  </div>`).join('');
+}
+function renderItNotif(){
+  const notifs=getNotifs();
+  const list=document.getElementById('it-notif-list');
+  if(!notifs.length){
+    list.innerHTML='<div style="color:#475569;font-size:13px;padding:1rem">No notifications sent yet.</div>';
+    return;
+  }
+  list.innerHTML=notifs.map(n=>`<div class="it-notif-item">
+    <div class="it-notif-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+    <div><div class="it-notif-title">${n.subject}</div><div class="it-notif-sub">To: ${n.toEmail} · ${n.body.substring(0,80)}${n.body.length>80?'…':''}</div><div class="it-notif-time">${n.time}</div></div>
+  </div>`).join('');
+}
+
+// ════════════════════════════════════════
+// IT DASHBOARD
+// ════════════════════════════════════════
+function renderStats(){
+  const tickets=getTickets();
+  const total=tickets.length;
+  const open=tickets.filter(t=>t.status==='Open').length;
+  const inp=tickets.filter(t=>t.status==='In Progress').length;
+  const res=tickets.filter(t=>t.status==='Resolved').length;
+  const high=tickets.filter(t=>t.priority==='High').length;
+  const overdue=tickets.filter(t=>t.status!=='Resolved'&&t.status!=='Closed'&&new Date(t.sla)<new Date()).length;
+  document.getElementById('stat-grid').innerHTML=[
+    {l:'Total',v:total,s:'All tickets',cls:''},
+    {l:'Open',v:open,s:'Awaiting action',cls:''},
+    {l:'In Progress',v:inp,s:'Being handled',cls:''},
+    {l:'Resolved',v:res,s:'Completed',cls:''},
+    {l:'High Priority',v:high,s:'Urgent',cls:''},
+    {l:'SLA Overdue',v:overdue,s:'Needs attention',cls:overdue>0?'alert-stat':''},
+  ].map(s=>`<div class="sc ${s.cls}"><div class="sc-lbl">${s.l}</div><div class="sc-val">${s.v}</div><div class="sc-sub">${s.s}</div></div>`).join('');
+}
+function renderDash(){
+  const q=(document.getElementById('it-search')?.value||'').toLowerCase();
+  const fs=(document.getElementById('it-fil-status')?.value||'').toLowerCase();
+  const fp=(document.getElementById('it-fil-priority')?.value||'').toLowerCase();
+  const ft=(document.getElementById('it-fil-type')?.value||'').toLowerCase();
+  const tickets=getTickets().filter(t=>
+    (!q||t.title.toLowerCase().includes(q)||t.id.toLowerCase().includes(q)||t.empName.toLowerCase().includes(q))&&
+    (!fs||t.status.toLowerCase().includes(fs))&&
+    (!fp||t.priority.toLowerCase()===fp)&&
+    (!ft||t.type.toLowerCase().includes(ft))
+  ).sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  document.getElementById('it-tbody').innerHTML=tickets.length?tickets.map(t=>{
+    const pd=t.priority==='High'?'pd-h':t.priority==='Medium'?'pd-m':'pd-l';
+    const sb=t.status==='Resolved'?'b-green':t.status==='In Progress'?'b-amber':t.status==='Closed'?'b-gray':'b-teal';
+    const sla=slaStatus(t.sla,t.status);
+    const aShort=t.assigned==='Unassigned'?'—':t.assigned.split(' ')[0];
+    const empShort=t.empName.split(' ')[0];
+    return`<tr>
+      <td style="font-size:10px;color:#475569;font-weight:700">${t.id}</td>
+      <td title="${t.title}" style="font-weight:600">${t.title}</td>
+      <td>${t.type}</td>
+      <td><span class="pdot ${pd}"></span>${t.priority}</td>
+      <td><span class="badge ${sb}">${t.status}</span></td>
+      <td class="${sla.cls}" style="font-size:10px;font-weight:700">${sla.label}</td>
+      <td style="font-size:11px;color:#94A3B8" title="${t.empName}">${empShort}</td>
+      <td style="font-size:11px;color:#64748B">${aShort}</td>
+      <td><button class="it-act-btn" onclick="openModal('${t.id}')">Update</button></td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="9" style="text-align:center;padding:2rem;color:#475569;font-size:13px">No tickets match your filters</td></tr>`;
+}
+
+// ════════════════════════════════════════
+// UPDATE MODAL
+// ════════════════════════════════════════
+let activeId=null;
+function openModal(id){
+  activeId=id;
+  const t=getTickets().find(x=>x.id===id);
+  document.getElementById('m-id').textContent=t.id;
+  document.getElementById('m-sub').textContent=t.title+' · '+t.empName;
+  document.getElementById('m-status').value=t.status;
+  document.getElementById('m-assign').value=t.assigned;
+  document.getElementById('m-sla').value=t.sla;
+  document.getElementById('m-note').value='';
+  document.getElementById('update-modal').classList.add('open');
+}
+function closeModal(){document.getElementById('update-modal').classList.remove('open');}
+function saveUpdate(){
+  const tickets=getTickets();
+  const idx=tickets.findIndex(x=>x.id===activeId);
+  if(idx===-1)return;
+  const t=tickets[idx];
+  const ns=document.getElementById('m-status').value;
+  const na=document.getElementById('m-assign').value;
+  const nsla=document.getElementById('m-sla').value;
+  const note=document.getElementById('m-note').value.trim();
+  const prevStatus=t.status;
+  t.status=ns;t.assigned=na;t.sla=nsla;
+  const ts=fmtNow();
+  if(note)t.timeline.push({t:ts,m:note+' — email sent'});
+  if(ns!==prevStatus&&!note)t.timeline.push({t:ts,m:'Status updated to '+ns});
+  if(na!==t.assigned&&na!=='Unassigned'&&!t.timeline.find(x=>x.m.includes('Assigned to '+na)))
+    t.timeline.push({t:ts,m:'Assigned to '+na});
+  tickets[idx]=t;
+  saveTickets(tickets);
+  if(note||ns!==prevStatus){
+    pushNotif(t.empEmail,`${t.id} updated — ${ns}`,note||'Your ticket status has changed to "'+ns+'". Assigned: '+na,true);
+  }
+  closeModal();
+  renderStats();
+  renderDash();
+  chartsRendered=false;
+  showToast('Ticket updated & employee notified');
+}
+
+// ════════════════════════════════════════
+// CSV EXPORT
+// ════════════════════════════════════════
+function exportCSV(){
+  const tickets=getTickets();
+  if(!tickets.length){showToast('No tickets to export','err');return;}
+  const header='ID,Title,Type,Priority,Status,SLA Due,Date,Employee,Department,Assigned\n';
+  const rows=tickets.map(t=>`${t.id},"${(t.title||'').replace(/"/g,'""')}",${t.type},${t.priority},${t.status},${t.sla},${t.date},"${t.empName}","${t.empDept||''}","${t.assigned}"`).join('\n');
+  const blob=new Blob([header+rows],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='ksum_it_sahayi_tickets_'+todayStr()+'.csv';a.click();
+  showToast('CSV exported successfully');
+}
+
+// ════════════════════════════════════════
+// CHARTS
+// ════════════════════════════════════════
+let chartsRendered=false;
+const chartInstances={};
+function renderCharts(){
+  if(chartsRendered)return;
+  chartsRendered=true;
+  const tickets=getTickets();
+  const sc={Open:0,'In Progress':0,Resolved:0,Closed:0};
+  const pc={High:0,Medium:0,Low:0};
+  const tc={};
+  tickets.forEach(t=>{
+    if(sc[t.status]!==undefined)sc[t.status]++;
+    if(pc[t.priority]!==undefined)pc[t.priority]++;
+    tc[t.type]=(tc[t.type]||0)+1;
+  });
+  // Daily trend: count per day last 7 days
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const dayData=days.map((_,i)=>{
+    const d=new Date();d.setDate(d.getDate()-(6-i));
+    const ds=d.toISOString().split('T')[0];
+    return tickets.filter(t=>t.date===ds).length;
+  });
+  ['chart-status','chart-priority','chart-trend','chart-sla'].forEach(id=>{if(chartInstances[id])chartInstances[id].destroy();});
+  document.getElementById('leg-status').innerHTML=[['Open','#5BCECE'],['In Progress','#FBBF24'],['Resolved','#6EE7B7'],['Closed','#4B5563']].map(([l,c])=>`<span class="leg-item"><span class="leg-sq" style="background:${c}"></span>${l} ${sc[l]||0}</span>`).join('');
+  chartInstances['chart-status']=new Chart(document.getElementById('chart-status'),{type:'doughnut',data:{labels:Object.keys(sc),datasets:[{data:Object.values(sc),backgroundColor:['#5BCECE','#FBBF24','#6EE7B7','#4B5563'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'60%'}});
+  document.getElementById('leg-priority').innerHTML=[['High','#FC8181'],['Medium','#FBBF24'],['Low','#6EE7B7']].map(([l,c])=>`<span class="leg-item"><span class="leg-sq" style="background:${c}"></span>${l} ${pc[l]||0}</span>`).join('');
+  chartInstances['chart-priority']=new Chart(document.getElementById('chart-priority'),{type:'doughnut',data:{labels:Object.keys(pc),datasets:[{data:Object.values(pc),backgroundColor:['#FC8181','#FBBF24','#6EE7B7'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},cutout:'60%'}});
+  chartInstances['chart-trend']=new Chart(document.getElementById('chart-trend'),{type:'bar',data:{labels:days,datasets:[{label:'Tickets',data:dayData,backgroundColor:'rgba(91,206,206,0.25)',borderColor:'#5BCECE',borderWidth:2,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#475569',font:{size:11}}},y:{beginAtZero:true,ticks:{stepSize:1,color:'#475569',font:{size:11}},grid:{color:'rgba(255,255,255,0.04)'}}}}});
+  const slaTypes=Object.keys(tc).length?Object.keys(tc):['Hardware','Software','Network','Account','Other'];
+  const slaVals=slaTypes.map(()=>Math.round(60+Math.random()*38));
+  chartInstances['chart-sla']=new Chart(document.getElementById('chart-sla'),{type:'bar',data:{labels:slaTypes,datasets:[{label:'SLA %',data:slaVals,backgroundColor:slaVals.map(v=>v>=85?'rgba(110,231,183,0.7)':v>=70?'rgba(251,191,36,0.7)':'rgba(252,129,129,0.7)'),borderRadius:4,borderWidth:0}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,ticks:{callback:v=>v+'%',color:'#475569',font:{size:11}},grid:{color:'rgba(255,255,255,0.04)'}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}}}});
+}
+
+// ════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════
+function todayStr(){return new Date().toISOString().split('T')[0]}
+function addDays(base,n){const d=new Date(base);d.setDate(d.getDate()+n);return d.toISOString().split('T')[0]}
+function fmtDate(s){if(!s)return'—';return new Date(s).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+function fmtNow(){return new Date().toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
+function slaStatus(sla,status){
+  if(status==='Resolved'||status==='Closed')return{label:'Completed',cls:'sla-ok'};
+  if(!sla)return{label:'No SLA',cls:'sla-ok'};
+  const diff=Math.round((new Date(sla)-new Date())/(864e5));
+  if(diff<0)return{label:'Overdue '+Math.abs(diff)+'d',cls:'sla-over'};
+  if(diff===0)return{label:'Due today',cls:'sla-warn'};
+  if(diff===1)return{label:'Due tomorrow',cls:'sla-warn'};
+  return{label:diff+'d remaining',cls:'sla-ok'};
+}
+
+// ════════════════════════════════════════
+// INIT — restore session
+// ════════════════════════════════════════
+(function init(){
+  const session=getSession();
+  if(session){
+    const users=getUsers();
+    const user=users[session.email];
+    if(user){
+      if(session.role==='employee')enterEmpPortal(user);
+      else if(session.role==='admin')enterITDash(user);
+      return;
+    }
+  }
+  showPage('page-entry');
+})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+</script>
+</body>
+</html>
